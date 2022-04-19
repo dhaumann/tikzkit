@@ -215,7 +215,12 @@ bool Document::load(const QUrl & fileurl)
 {
     // first start a clean document
     close();
-
+#if 1
+    DeserializeVisitor v;
+    v.load(fileurl.toLocalFile());
+    accept(v);
+    return true;
+#else
     // open file + read all json contents
     QFile file(fileurl.toLocalFile());
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -261,6 +266,7 @@ bool Document::load(const QUrl & fileurl)
     d->undoManager->setClean();
 
     return true;
+#endif
 }
 
 bool Document::reload()
@@ -655,41 +661,6 @@ Path * Document::createPath()
 
     // set the path style
     addUndoItem(new UndoSetProperty(path->uid(), "style", pathStyle->uid()));
-
-    return path;
-}
-
-Path * Document::createPath(PathType type, const Uid & uid)
-{
-    Q_ASSERT(uid.isValid());
-
-    // create new path
-    Path* path = nullptr;
-    switch(type) {
-        case PathType::Line:
-        case PathType::HVLine:
-        case PathType::VHLine:
-        case PathType::BendCurve:
-        case PathType::InOutCurve:
-        case PathType::BezierCurve: {
-            path = new EdgePath(type, uid);
-            break;
-        }
-        case PathType::Ellipse:
-            path = new EllipsePath(uid);
-            break;
-        default:
-            Q_ASSERT(false);
-    }
-
-    // register path
-    d->entities.append(path);
-
-    // insert path into hash map
-    d->entityMap.insert(uid, path);
-
-    // propagate changed signal
-    connect(path, &ConfigObject::changed, this, &ConfigObject::emitChangedIfNeeded);
 
     return path;
 }

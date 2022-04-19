@@ -83,6 +83,9 @@ void Path::loadData(const QJsonObject & json)
         const Uid styleId(json["style"].toString(), document());
         setStyle(styleId);
     }
+
+    // TODO: also load path type
+    //const QString type = m_root["paths"].toObject()["path-" + uid.toString()].toObject()["type"].toString();
 }
 
 QJsonObject Path::saveData() const

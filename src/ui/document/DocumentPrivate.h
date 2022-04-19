@@ -189,11 +189,6 @@ class DocumentPrivate : public tikz::ui::Document
          */
         void deleteEntity(const tikz::core::Uid & uid) override;
 
-        /**
-         * Create a new path associated with this document with @p uid.
-         */
-        tikz::core::Path * createPath(tikz::PathType type, const tikz::core::Uid & uid) override;
-
     //
     // cleanup functions
     //

@@ -363,11 +363,6 @@ class TIKZKITCORE_EXPORT Document : public Entity
          */
         virtual void deleteEntity(const Uid & uid);
 
-        /**
-         * Create a new path associated with this document with @p uid.
-         */
-        virtual Path * createPath(PathType type, const Uid & uid);
-
     //
     // data pointer
     //

@@ -563,47 +563,6 @@ void DocumentPrivate::deleteEntity(const tikz::core::Uid & uid)
     tikz::core::Document::deleteEntity(uid);
 }
 
-tikz::core::Path * DocumentPrivate::createPath(tikz::PathType type, const tikz::core::Uid & uid)
-{
-    auto path = Document::createPath(type, uid);
-    Q_ASSERT(uid == path->uid());
-    Q_ASSERT(! m_pathMap.contains(uid));
-
-    // create GUI item
-    tikz::ui::PathItem * pathItem = nullptr;
-    switch (type) {
-        case tikz::PathType::Line: {
-            pathItem = new tikz::ui::EdgePathItem(path);
-            break;
-        }
-        case tikz::PathType::HVLine: break;
-        case tikz::PathType::VHLine: break;
-        case tikz::PathType::BendCurve: break;
-        case tikz::PathType::InOutCurve: break;
-        case tikz::PathType::BezierCurve: break;
-        case tikz::PathType::Ellipse: {
-            pathItem = new tikz::ui::EllipsePathItem(path);
-            break;
-        }
-        case tikz::PathType::Rectangle: break;
-        case tikz::PathType::Grid: break;
-        case tikz::PathType::Invalid:
-        default: break;
-    }
-
-    // we should always have a valid ui tikz path
-    Q_ASSERT(pathItem);
-
-    // register path
-    m_paths.append(pathItem);
-    m_pathMap.insert(uid, pathItem);
-
-    // add to graphics scene
-    m_scene->addItem(pathItem);
-
-    return path;
-}
-
 NodeItem * DocumentPrivate::nodeItemFromId(const tikz::core::Uid & uid) const
 {
     if (! uid.isValid()) {

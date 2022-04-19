@@ -75,11 +75,8 @@ void DeserializeVisitor::visit(Document * doc)
 
     // aggregate edge ids
     list = m_root["path-ids"].toString().split(',');
-    for (const QString & idAsStr : qAsConst(list)) {
-        const Uid uid(idAsStr, doc);
-        const QString type = m_root["paths"].toObject()["path-" + uid.toString()].toObject()["type"].toString();
-//         qDebug() << type << pathType(type);
-        doc->createPath(toEnum<PathType>(type), uid);
+    for (const QString & uid : qAsConst(list)) {
+        doc->createEntity(Uid(uid, doc), tikz::EntityType::Path);
     }
 
     // aggregate style ids
