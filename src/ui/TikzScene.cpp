@@ -149,7 +149,7 @@ void TikzScene::keyPressEvent(QKeyEvent * keyEvent)
     // on Del, remove selected items
     if (keyEvent->key() == Qt::Key_Delete && !document()->transactionRunning()) {
         // group deletion of items
-        tikz::core::Transaction transaction(d->doc);
+        tikz::core::Transaction transaction(d->doc, QStringLiteral("Delete Items"));
 
         // delete all selected items
         for (QGraphicsItem* item : selectedItems()) {
