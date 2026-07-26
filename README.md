@@ -38,8 +38,8 @@ It is organized in two libraries following the model/view concept, and the appli
   - allow adding / removing properties at runtime, so that the property system
     is extensible e.g. through plugins
 
-- MetaPos: x und y so trennen, dass es von unterschiedlichen Positions/Anchors kommt.
-- TexGenerator verbessern (mehrere jobs parallel, saubere kapselung, QTemporaryDir)
+- MetaPos: Separate x and y so that they originate from different positions/anchors.
+- TexGenerator: Improve TexGenerator (multiple parallel jobs, clean encapsulation, QTemporaryDir).
 - logo
 - class Package? -> tikz package + tikz options
 - introduce tikz::Editor: add EntityFactoryInterface similar to
