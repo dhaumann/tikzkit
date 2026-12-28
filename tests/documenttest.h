@@ -13,6 +13,9 @@ public Q_SLOTS:
 
 private Q_SLOTS:
     void documentTest();
+    void testLoadEmptyDocument();
+    void testLoadWithoutPaths();
+    void testCreateEntityAfterLoad();
 };
 
 #endif // DOCUMENT_TEST_H
