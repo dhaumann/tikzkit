@@ -496,12 +496,10 @@ Style * Document::style() const
 QVector<Uid> Document::nodes() const
 {
     QVector <Uid> nodeList;
-    auto it = d->entityMap.cbegin();
-    while (it != d->entityMap.cend()) {
-        if (qobject_cast<Node *>(it.value())) {
-            nodeList.append(it.key());
+    for (auto entity : std::as_const(d->entities)) {
+        if (qobject_cast<Node *>(entity)) {
+            nodeList.append(entity->uid());
         }
-        ++it;
     }
     return nodeList;
 }
@@ -509,12 +507,10 @@ QVector<Uid> Document::nodes() const
 QVector<Uid> Document::paths() const
 {
     QVector <Uid> pathList;
-    auto it = d->entityMap.cbegin();
-    while (it != d->entityMap.cend()) {
-        if (qobject_cast<Path *>(it.value())) {
-            pathList.append(it.key());
+    for (auto entity : std::as_const(d->entities)) {
+        if (qobject_cast<Path *>(entity)) {
+            pathList.append(entity->uid());
         }
-        ++it;
     }
     return pathList;
 }
@@ -696,7 +692,12 @@ Entity * Document::entity(const tikz::core::Uid & uid) const
 
 QVector<Uid> Document::entities() const
 {
-    return QVector<Uid>::fromList(d->entityMap.keys());
+    QVector<Uid> entityList;
+    entityList.reserve(d->entities.size());
+    for (auto entity : std::as_const(d->entities)) {
+        entityList.append(entity->uid());
+    }
+    return entityList;
 }
 
 

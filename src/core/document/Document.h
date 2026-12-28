@@ -293,12 +293,12 @@ class TIKZKITCORE_EXPORT Document : public Entity
         Style * style() const;
 
         /**
-         * Get the list of nodes of the tikz document.
+         * Get the list of nodes of the tikz document in document order.
          */
         QVector<Uid> nodes() const;
 
         /**
-         * Get the list of paths of the tikz document.
+         * Get the list of paths of the tikz document in document order.
          */
         QVector<Uid> paths() const;
 
@@ -310,7 +310,7 @@ class TIKZKITCORE_EXPORT Document : public Entity
         Entity * entity(const tikz::core::Uid & uid) const;
 
         /**
-         * Get list of all entities.
+         * Get list of all entities in document order.
          */
         QVector<Uid> entities() const;
 
