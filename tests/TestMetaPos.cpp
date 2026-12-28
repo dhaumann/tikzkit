@@ -196,7 +196,7 @@ void MetaPosTest::testToString()
     auto n = doc.createEntity<tikz::core::Node>(tikz::EntityType::Node);
 
 
-    QCOMPARE(n->uid(), tikz::core::Uid(1, &doc));
+    QCOMPARE(n->uid(), tikz::core::Uid(2, &doc));
     QCOMPARE(m.toString(), QString("(0pt, 0pt)"));
 
     m.setPos(tikz::Pos(3, 3, tikz::Unit::Centimeter));
@@ -208,16 +208,16 @@ void MetaPosTest::testToString()
     // now test with Node
     m.setNode(n);
     QVERIFY(m.anchor().isEmpty());
-    QCOMPARE(m.toString(), QString("(1)"));
+    QCOMPARE(m.toString(), QString("(2)"));
     n->setPos(tikz::Pos(-112.2423, 3478.3434, tikz::Unit::Millimeter));
     QCOMPARE(n->metaPos().toString(), QString("(-112.2423mm, 3478.3434mm)"));
     QCOMPARE(m.pos().toString(), QString("(-112.2423mm, 3478.3434mm)"));
-    QCOMPARE(m.toString(), QString("(1)"));
+    QCOMPARE(m.toString(), QString("(2)"));
 
     m.setAnchor("center");
-    QCOMPARE(m.toString(), QString("(1.center)"));
+    QCOMPARE(m.toString(), QString("(2.center)"));
     m.setAnchor("north east");
-    QCOMPARE(m.toString(), QString("(1.north east)"));
+    QCOMPARE(m.toString(), QString("(2.north east)"));
 
     // unset Node again
     m.setPos(tikz::Pos(3, 3, tikz::Unit::Centimeter));
@@ -232,20 +232,20 @@ void MetaPosTest::testFromString()
     tikz::core::MetaPos m(&doc);
     auto n = doc.createEntity<tikz::core::Node>(tikz::EntityType::Node);
 
-    QCOMPARE(n->uid(), tikz::core::Uid(1, &doc));
+    QCOMPARE(n->uid(), tikz::core::Uid(2, &doc));
     m.fromString("(-3cm, 4cm)");
     QCOMPARE(m.toString(), QString("(-3cm, 4cm)"));
 
     m.fromString("(-3pt, 4cm)");
     QCOMPARE(m.toString(), QString("(-3pt, 4cm)"));
 
-    m.fromString("(1)");
-    QCOMPARE(m.toString(), QString("(1)"));
+    m.fromString("(2)");
+    QCOMPARE(m.toString(), QString("(2)"));
     QCOMPARE(m.node(), n);
     QVERIFY(m.anchor().isEmpty());
 
-    m.fromString("(1.south)");
-    QCOMPARE(m.toString(), QString("(1.south)"));
+    m.fromString("(2.south)");
+    QCOMPARE(m.toString(), QString("(2.south)"));
     QCOMPARE(m.node(), n);
     QCOMPARE(m.anchor(), QString("south"));
 
