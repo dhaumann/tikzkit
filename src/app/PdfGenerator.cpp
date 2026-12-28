@@ -66,7 +66,7 @@ void PdfGenerator::generatePdf(const QString& texCode)
                 this, SLOT(outputReady()));
         connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
                 this, SLOT(processFinished(int, QProcess::ExitStatus)));
-        connect(d->process, SIGNAL(error(QProcess::ProcessError)),
+        connect(d->process, SIGNAL(errorOccurred(QProcess::ProcessError)),
                 this, SLOT(processError(QProcess::ProcessError)));
     } else {
         if (d->process->state() == QProcess::Running) {

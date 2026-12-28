@@ -22,7 +22,7 @@
 #include <QLineEdit>
 #include <QPinchGesture>
 #include <QTimeLine>
-#include <QValidator>
+#include <QRegularExpressionValidator>
 #include <QWheelEvent>
 
 #include <cmath>
@@ -196,7 +196,7 @@ void ZoomController::attachToComboBox(QComboBox *comboBox)
                 this, SLOT(comboBoxEdited()));
 
         if (!m_inputValidator) {
-            m_inputValidator = new QRegExpValidator(m_inputRegExp, this);
+            m_inputValidator = new QRegularExpressionValidator(m_inputRegExp, this);
         }
         m_comboBox->setValidator(m_inputValidator);
         m_comboBox->installEventFilter(this);
@@ -214,12 +214,12 @@ void ZoomController::comboBoxEdited()
         return;
     }
 
-    const int index = m_inputRegExp.indexIn(m_comboBox->currentText());
-    Q_ASSERT(index >= 0); // validator ensures this
+    const QRegularExpressionMatch match = m_inputRegExp.match(m_comboBox->currentText());
+    Q_ASSERT(match.hasMatch()); // validator ensures this
 
-    if (index >= 0) {
+    if (match.hasMatch()) {
         const qreal z = qBound(m_zoomFactors.back(),
-                               qreal(m_inputRegExp.cap(1).toDouble() / 100.0),
+                               qreal(match.captured(1).toDouble() / 100.0),
                                m_zoomFactors.first());
 
         setZoom(z);

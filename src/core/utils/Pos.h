@@ -283,7 +283,7 @@ namespace QTest
 /**
  * Declare as movable, since the members of Pos are primitive types.
  */
-Q_DECLARE_TYPEINFO(tikz::Pos, Q_MOVABLE_TYPE);
+Q_DECLARE_TYPEINFO(tikz::Pos, Q_RELOCATABLE_TYPE);
 Q_DECLARE_METATYPE(tikz::Pos)
 
 #endif // TIKZ_POS_H

@@ -146,10 +146,7 @@ class TIKZKITCORE_EXPORT Uid
             return s.space();
         }
 
-        operator QVariant() const
-        {
-            return QVariant::fromValue(*this);
-        }
+        operator QVariant() const;
 
     private:
         /**
@@ -199,13 +196,19 @@ namespace QTest
 /**
  * Declare as movable, since the members of Uid are primitive types.
  */
-Q_DECLARE_TYPEINFO(tikz::core::Uid, Q_MOVABLE_TYPE);
+Q_DECLARE_TYPEINFO(tikz::core::Uid, Q_RELOCATABLE_TYPE);
 Q_DECLARE_METATYPE(tikz::core::Uid)
+
+// Defined after Q_DECLARE_TYPEINFO, since QVariant::fromValue() instantiates QTypeInfo.
+inline tikz::core::Uid::operator QVariant() const
+{
+    return QVariant::fromValue(*this);
+}
 
 /**
  * QHash function.
  */
-inline uint qHash(const tikz::core::Uid & uid, uint seed = 0) noexcept
+inline size_t qHash(const tikz::core::Uid & uid, size_t seed = 0) noexcept
 {
     return qHash(uid.id(), seed);
 }

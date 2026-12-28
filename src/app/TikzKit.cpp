@@ -96,7 +96,7 @@ QList<tikz::ui::MainWindow *> TikzKit::mainWindows()
 {
     // assemble right list
     QList<tikz::ui::MainWindow *> windows;
-    for (auto window : qAsConst(m_mainWindows)) {
+    for (auto window : std::as_const(m_mainWindows)) {
         windows.append(window->wrapper());
     }
     return windows;

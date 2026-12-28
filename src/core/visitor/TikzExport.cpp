@@ -49,7 +49,7 @@ QString TikzExport::tikzCode()
     //
     // add all lines
     //
-    for (const TikzLine & line : qAsConst(m_lines)) {
+    for (const TikzLine & line : std::as_const(m_lines)) {
         doc += line.contents + "\n";
     }
 

@@ -11,7 +11,7 @@ Please join tikzkit development to quickly get to a usable state.
 
 ## Architecture
 
-TikZKit is written in modern C++ and Qt5.
+TikZKit is written in modern C++ and Qt6.
 It is organized in two libraries following the model/view concept, and the application:
 1. tikzcore: This library provides the data model. The model entirely defines a
    TikZ picture. The model itself is represented by the class tikz::core::Document.

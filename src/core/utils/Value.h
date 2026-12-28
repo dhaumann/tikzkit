@@ -24,6 +24,7 @@
 
 #include <cmath>
 #include <QDebug>
+#include <QVariant>
 
 namespace tikz
 {
@@ -296,10 +297,7 @@ class TIKZKITCORE_EXPORT Value
             return s.space();
         }
 
-        operator QVariant() const
-        {
-            return QVariant::fromValue(*this);
-        }
+        operator QVariant() const;
 
     private:
         /**
@@ -565,8 +563,14 @@ namespace QTest
 /**
  * Declare as movable, since the members of Value are primitive types.
  */
-Q_DECLARE_TYPEINFO(tikz::Value, Q_MOVABLE_TYPE);
+Q_DECLARE_TYPEINFO(tikz::Value, Q_RELOCATABLE_TYPE);
 Q_DECLARE_METATYPE(tikz::Value)
+
+// Defined after Q_DECLARE_TYPEINFO, since QVariant::fromValue() instantiates QTypeInfo.
+inline tikz::Value::operator QVariant() const
+{
+    return QVariant::fromValue(*this);
+}
 
 #endif // TIKZ_VALUE_H
 

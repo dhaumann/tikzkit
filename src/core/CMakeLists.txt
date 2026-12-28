@@ -49,15 +49,15 @@ add_library(tikzkitcore SHARED
     visitor/TikzExport.cpp
 )
 
-target_compile_features(tikzkitcore PRIVATE cxx_std_14)
+target_compile_features(tikzkitcore PRIVATE cxx_std_17)
 target_compile_options(tikzkitcore PRIVATE
   $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
   $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
 )
 
 target_link_libraries(tikzkitcore
-    Qt5::Core
-    Qt5::Widgets
+    Qt6::Core
+    Qt6::Widgets
 )
 
 target_include_directories(tikzkitcore

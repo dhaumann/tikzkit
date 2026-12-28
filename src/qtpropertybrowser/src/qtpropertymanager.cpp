@@ -390,8 +390,8 @@ public:
     QSizePolicy::Policy indexToSizePolicy(int index) const;
     int sizePolicyToIndex(QSizePolicy::Policy policy) const;
 
-    void indexToLocale(int languageIndex, int countryIndex, QLocale::Language *language, QLocale::Country *country) const;
-    void localeToIndex(QLocale::Language language, QLocale::Country country, int *languageIndex, int *countryIndex) const;
+    void indexToLocale(int languageIndex, int countryIndex, QLocale::Language *language, QLocale::Territory *country) const;
+    void localeToIndex(QLocale::Language language, QLocale::Territory country, int *languageIndex, int *countryIndex) const;
 
 private:
     void initLocale();
@@ -401,16 +401,16 @@ private:
     QMap<QLocale::Language, QStringList> m_countryEnumNames;
     QMap<int, QLocale::Language> m_indexToLanguage;
     QMap<QLocale::Language, int> m_languageToIndex;
-    QMap<int, QMap<int, QLocale::Country> > m_indexToCountry;
-    QMap<QLocale::Language, QMap<QLocale::Country, int> > m_countryToIndex;
+    QMap<int, QMap<int, QLocale::Territory> > m_indexToCountry;
+    QMap<QLocale::Language, QMap<QLocale::Territory, int> > m_countryToIndex;
     QMetaEnum m_policyEnum;
 };
 
-static QList<QLocale::Country> sortCountries(const QList<QLocale::Country> &countries)
+static QList<QLocale::Territory> sortCountries(const QList<QLocale::Territory> &countries)
 {
-    QMultiMap<QString, QLocale::Country> nameToCountry;
-    for (QLocale::Country country : countries)
-        nameToCountry.insert(QLocale::countryToString(country), country);
+    QMultiMap<QString, QLocale::Territory> nameToCountry;
+    for (QLocale::Territory country : countries)
+        nameToCountry.insert(QLocale::territoryToString(country), country);
     return nameToCountry.values();
 }
 
@@ -430,10 +430,14 @@ void QtMetaEnumProvider::initLocale()
 
     const QList<QLocale::Language> languages = nameToLanguage.values();
     for (QLocale::Language language : languages) {
-        QList<QLocale::Country> countries;
-        countries = QLocale::countriesForLanguage(language);
+        QList<QLocale::Territory> countries;
+        const QList<QLocale> locales = QLocale::matchingLocales(language, QLocale::AnyScript, QLocale::AnyTerritory);
+        for (const QLocale &locale : locales) {
+            if (!countries.contains(locale.territory()))
+                countries << locale.territory();
+        }
         if (countries.isEmpty() && language == system.language())
-            countries << system.country();
+            countries << system.territory();
 
         if (!countries.isEmpty() && !m_languageToIndex.contains(language)) {
             countries = sortCountries(countries);
@@ -442,8 +446,8 @@ void QtMetaEnumProvider::initLocale()
             m_languageToIndex[language] = langIdx;
             QStringList countryNames;
             int countryIdx = 0;
-            for (QLocale::Country country : qAsConst(countries)) {
-                countryNames << QLocale::countryToString(country);
+            for (QLocale::Territory country : std::as_const(countries)) {
+                countryNames << QLocale::territoryToString(country);
                 m_indexToCountry[langIdx][countryIdx] = country;
                 m_countryToIndex[language][country] = countryIdx;
                 ++countryIdx;
@@ -482,10 +486,10 @@ int QtMetaEnumProvider::sizePolicyToIndex(QSizePolicy::Policy policy) const
     return -1;
 }
 
-void QtMetaEnumProvider::indexToLocale(int languageIndex, int countryIndex, QLocale::Language *language, QLocale::Country *country) const
+void QtMetaEnumProvider::indexToLocale(int languageIndex, int countryIndex, QLocale::Language *language, QLocale::Territory *country) const
 {
     QLocale::Language l = QLocale::C;
-    QLocale::Country c = QLocale::AnyCountry;
+    QLocale::Territory c = QLocale::AnyTerritory;
     if (m_indexToLanguage.contains(languageIndex)) {
         l = m_indexToLanguage[languageIndex];
         if (m_indexToCountry.contains(languageIndex) && m_indexToCountry[languageIndex].contains(countryIndex))
@@ -497,7 +501,7 @@ void QtMetaEnumProvider::indexToLocale(int languageIndex, int countryIndex, QLoc
         *country = c;
 }
 
-void QtMetaEnumProvider::localeToIndex(QLocale::Language language, QLocale::Country country, int *languageIndex, int *countryIndex) const
+void QtMetaEnumProvider::localeToIndex(QLocale::Language language, QLocale::Territory country, int *languageIndex, int *countryIndex) const
 {
     int l = -1;
     int c = -1;
@@ -1180,6 +1184,13 @@ void QtDoublePropertyManager::uninitializeProperty(QtProperty *property)
 
 // QtStringPropertyManager
 
+static bool exactMatch(const QRegularExpression &regExp, const QString &str)
+{
+    const QRegularExpression anchored(QRegularExpression::anchoredPattern(regExp.pattern()),
+                                      regExp.patternOptions());
+    return anchored.match(str).hasMatch();
+}
+
 class QtStringPropertyManagerPrivate
 {
     QtStringPropertyManager *q_ptr;
@@ -1188,11 +1199,11 @@ public:
 
     struct Data
     {
-        Data() : regExp(QString(QLatin1Char('*')),  Qt::CaseSensitive, QRegExp::Wildcard)
+        Data() : regExp(QStringLiteral(".*"), QRegularExpression::DotMatchesEverythingOption)
         {
         }
         QString val;
-        QRegExp regExp;
+        QRegularExpression regExp;
     };
 
     typedef QMap<const QtProperty *, Data> PropertyValueMap;
@@ -1233,7 +1244,7 @@ public:
 */
 
 /*!
-    \fn void QtStringPropertyManager::regExpChanged(QtProperty *property, const QRegExp &regExp)
+    \fn void QtStringPropertyManager::regExpChanged(QtProperty *property, const QRegularExpression &regExp)
 
     This signal is emitted whenever a property created by this manager
     changes its currenlty set regular expression, passing a pointer to
@@ -1280,9 +1291,9 @@ QString QtStringPropertyManager::value(const QtProperty *property) const
 
     \sa setRegExp()
 */
-QRegExp QtStringPropertyManager::regExp(const QtProperty *property) const
+QRegularExpression QtStringPropertyManager::regExp(const QtProperty *property) const
 {
-    return getData<QRegExp>(d_ptr->m_values, &QtStringPropertyManagerPrivate::Data::regExp, property, QRegExp());
+    return getData<QRegularExpression>(d_ptr->m_values, &QtStringPropertyManagerPrivate::Data::regExp, property, QRegularExpression());
 }
 
 /*!
@@ -1317,7 +1328,7 @@ void QtStringPropertyManager::setValue(QtProperty *property, const QString &val)
     if (data.val == val)
         return;
 
-    if (data.regExp.isValid() && !data.regExp.exactMatch(val))
+    if (data.regExp.isValid() && !exactMatch(data.regExp, val))
         return;
 
     data.val = val;
@@ -1333,7 +1344,7 @@ void QtStringPropertyManager::setValue(QtProperty *property, const QString &val)
 
     \sa regExp(), setValue(), regExpChanged()
 */
-void QtStringPropertyManager::setRegExp(QtProperty *property, const QRegExp &regExp)
+void QtStringPropertyManager::setRegExp(QtProperty *property, const QRegularExpression &regExp)
 {
     const QtStringPropertyManagerPrivate::PropertyValueMap::iterator it = d_ptr->m_values.find(property);
     if (it == d_ptr->m_values.end())
@@ -2254,14 +2265,14 @@ void QtLocalePropertyManagerPrivate::slotEnumChanged(QtProperty *property, int v
     if (QtProperty *prop = m_languageToProperty.value(property, 0)) {
         const QLocale loc = m_values[prop];
         QLocale::Language newLanguage = loc.language();
-        QLocale::Country newCountry = loc.country();
+        QLocale::Territory newCountry = loc.territory();
         metaEnumProvider()->indexToLocale(value, 0, &newLanguage, 0);
         QLocale newLoc(newLanguage, newCountry);
         q_ptr->setValue(prop, newLoc);
     } else if (QtProperty *prop = m_countryToProperty.value(property, 0)) {
         const QLocale loc = m_values[prop];
         QLocale::Language newLanguage = loc.language();
-        QLocale::Country newCountry = loc.country();
+        QLocale::Territory newCountry = loc.territory();
         metaEnumProvider()->indexToLocale(m_enumPropertyManager->value(m_propertyToLanguage.value(prop)), value, &newLanguage, &newCountry);
         QLocale newLoc(newLanguage, newCountry);
         q_ptr->setValue(prop, newLoc);
@@ -2379,14 +2390,14 @@ QString QtLocalePropertyManager::valueText(const QtProperty *property) const
     int langIdx = 0;
     int countryIdx = 0;
     const QtMetaEnumProvider *me = metaEnumProvider();
-    me->localeToIndex(loc.language(), loc.country(), &langIdx, &countryIdx);
+    me->localeToIndex(loc.language(), loc.territory(), &langIdx, &countryIdx);
     if (langIdx < 0) {
         qWarning("QtLocalePropertyManager::valueText: Unknown language %d", loc.language());
         return tr("<Invalid>");
     }
     const QString languageName = me->languageEnumNames().at(langIdx);
     if (countryIdx < 0) {
-        qWarning("QtLocalePropertyManager::valueText: Unknown country %d for %s", loc.country(), qPrintable(languageName));
+        qWarning("QtLocalePropertyManager::valueText: Unknown country %d for %s", loc.territory(), qPrintable(languageName));
         return languageName;
     }
     const QString countryName = me->countryEnumNames(loc.language()).at(countryIdx);
@@ -2415,7 +2426,7 @@ void QtLocalePropertyManager::setValue(QtProperty *property, const QLocale &val)
 
     int langIdx = 0;
     int countryIdx = 0;
-    metaEnumProvider()->localeToIndex(val.language(), val.country(), &langIdx, &countryIdx);
+    metaEnumProvider()->localeToIndex(val.language(), val.territory(), &langIdx, &countryIdx);
     if (loc.language() != val.language()) {
         d_ptr->m_enumPropertyManager->setValue(d_ptr->m_propertyToLanguage.value(property), langIdx);
         d_ptr->m_enumPropertyManager->setEnumNames(d_ptr->m_propertyToCountry.value(property),
@@ -2437,7 +2448,7 @@ void QtLocalePropertyManager::initializeProperty(QtProperty *property)
 
     int langIdx = 0;
     int countryIdx = 0;
-    metaEnumProvider()->localeToIndex(val.language(), val.country(), &langIdx, &countryIdx);
+    metaEnumProvider()->localeToIndex(val.language(), val.territory(), &langIdx, &countryIdx);
 
     QtProperty *languageProp = d_ptr->m_enumPropertyManager->addProperty();
     languageProp->setPropertyName(tr("Language"));
@@ -5135,7 +5146,7 @@ void QtFlagPropertyManager::setFlagNames(QtProperty *property, const QStringList
 
     const auto pfit = d_ptr->m_propertyToFlags.find(property);
     if (pfit != d_ptr->m_propertyToFlags.end()) {
-        for (QtProperty *prop : qAsConst(pfit.value())) {
+        for (QtProperty *prop : std::as_const(pfit.value())) {
             if (prop) {
                 delete prop;
                 d_ptr->m_flagToProperty.remove(prop);
@@ -5175,7 +5186,7 @@ void QtFlagPropertyManager::uninitializeProperty(QtProperty *property)
 {
     const auto it = d_ptr->m_propertyToFlags.find(property);
     if (it != d_ptr->m_propertyToFlags.end()) {
-        for (QtProperty *prop : qAsConst(it.value()))  {
+        for (QtProperty *prop : std::as_const(it.value()))  {
             if (prop) {
                 d_ptr->m_flagToProperty.remove(prop);
                 delete prop;
@@ -5513,8 +5524,6 @@ void QtSizePolicyPropertyManager::uninitializeProperty(QtProperty *property)
 // enumeration manager to re-set its strings and index values
 // for each property.
 
-Q_GLOBAL_STATIC(QFontDatabase, fontDatabase)
-
 class QtFontPropertyManagerPrivate
 {
     QtFontPropertyManager *q_ptr;
@@ -5657,7 +5666,7 @@ void QtFontPropertyManagerPrivate::slotFontDatabaseDelayedChange()
     typedef QMap<const QtProperty *, QtProperty *> PropertyPropertyMap;
     // rescan available font names
     const QStringList oldFamilies = m_familyNames;
-    m_familyNames = fontDatabase()->families();
+    m_familyNames = QFontDatabase::families();
 
     // Adapt all existing properties
     if (!m_propertyToFamily.empty()) {
@@ -5842,7 +5851,7 @@ void QtFontPropertyManager::setValue(QtProperty *property, const QFont &val)
         return;
 
     const QFont oldVal = it.value();
-    if (oldVal == val && oldVal.resolve() == val.resolve())
+    if (oldVal == val && oldVal.resolveMask() == val.resolveMask())
         return;
 
     it.value() = val;
@@ -5876,7 +5885,7 @@ void QtFontPropertyManager::initializeProperty(QtProperty *property)
     QtProperty *familyProp = d_ptr->m_enumPropertyManager->addProperty();
     familyProp->setPropertyName(tr("Family"));
     if (d_ptr->m_familyNames.empty())
-        d_ptr->m_familyNames = fontDatabase()->families();
+        d_ptr->m_familyNames = QFontDatabase::families();
     d_ptr->m_enumPropertyManager->setEnumNames(familyProp, d_ptr->m_familyNames);
     int idx = d_ptr->m_familyNames.indexOf(val.family());
     if (idx == -1)

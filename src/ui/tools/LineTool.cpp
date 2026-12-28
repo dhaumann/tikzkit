@@ -83,7 +83,7 @@ void LineTool::createPathHandles()
     updateHandlePositions();
 
     // show and connect to get handle movements
-    for (Handle * handle : qAsConst(m_handles)) {
+    for (Handle * handle : std::as_const(m_handles)) {
         scene()->addItem(handle);
         handle->show();
         connect(handle, SIGNAL(positionChanged(tikz::ui::Handle *, const QPointF &, QGraphicsView *)),
@@ -97,7 +97,7 @@ void LineTool::createPathHandles()
 
 void LineTool::updateHandlePositions()
 {
-    for (Handle * handle : qAsConst(m_handles)) {
+    for (Handle * handle : std::as_const(m_handles)) {
         handle->setPos(handlePos(handle->handlePos()));
         handle->setRotation(-m_path->style()->rotation());
     }

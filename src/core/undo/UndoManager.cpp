@@ -23,6 +23,7 @@
 #include "UndoGroup.h"
 
 #include <QAction>
+#include <QFont>
 #include <QIcon>
 #include <QPointer>
 

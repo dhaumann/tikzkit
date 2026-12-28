@@ -82,11 +82,11 @@ set(tikzkitui_SOURCES
 )
 
 set(tikzkitui_FORMS )
-qt5_wrap_ui(tikzkitui_FORMS_HEADERS ${tikzkitui_FORMS})
+qt6_wrap_ui(tikzkitui_FORMS_HEADERS ${tikzkitui_FORMS})
 
 # add icon resource
 set(tikzkitui_RESOURCES icons.qrc)
-qt5_add_resources(tikzkitui_RESOURCES_RCC ${tikzkitui_RESOURCES})
+qt6_add_resources(tikzkitui_RESOURCES_RCC ${tikzkitui_RESOURCES})
 
 add_library(tikzkitui SHARED
     ${tikzkitui_SOURCES}
@@ -94,16 +94,16 @@ add_library(tikzkitui SHARED
     ${tikzkitui_FORMS_HEADERS}
 )
 
-target_compile_features(tikzkitui PRIVATE cxx_std_14)
+target_compile_features(tikzkitui PRIVATE cxx_std_17)
 target_compile_options(tikzkitui PRIVATE
   $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
   $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
 )
 
 target_link_libraries(tikzkitui
-    Qt5::Core
-    Qt5::Widgets
-    Qt5::Svg
+    Qt6::Core
+    Qt6::Widgets
+    Qt6::Svg
     tikzkitcore
     qtpropertybrowser
 )

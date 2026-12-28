@@ -7,7 +7,7 @@ add_executable(tikzkit
     PdfGenerator.cpp
 )
 
-target_compile_features(tikzkit PRIVATE cxx_std_14)
+target_compile_features(tikzkit PRIVATE cxx_std_17)
 target_compile_options(tikzkit PRIVATE
   $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
   $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
@@ -20,8 +20,8 @@ target_include_directories(tikzkit
 )
 
 target_link_libraries(tikzkit
-    Qt5::Core
-    Qt5::Widgets
+    Qt6::Core
+    Qt6::Widgets
     tikzkitcore
     tikzkitui
 )

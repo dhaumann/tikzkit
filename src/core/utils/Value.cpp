@@ -19,6 +19,7 @@
 
 #include "Value.h"
 
+#include <QLocale>
 #include <QRegularExpression>
 #include <QDebug>
 

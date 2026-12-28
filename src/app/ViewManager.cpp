@@ -105,7 +105,7 @@ void ViewManager::slotAboutToDeleteDocument(tikz::ui::Document *doc)
         }
     }
 
-    for (auto view : qAsConst(closeList)) {
+    for (auto view : std::as_const(closeList)) {
         deleteView(view);
     }
 }

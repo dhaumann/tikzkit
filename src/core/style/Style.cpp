@@ -142,7 +142,7 @@ Style::Style(const Uid & uid)
 Style::~Style()
 {
     // unregister all child styles
-    for (const Uid & styleUid : qAsConst(d->children)) {
+    for (const Uid & styleUid : std::as_const(d->children)) {
         styleUid.entity<Style>()->setParentStyle(d->parentStyle);
     }
     Q_ASSERT(d->children.size() == 0);

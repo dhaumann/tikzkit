@@ -123,7 +123,7 @@ bool DocumentManager::closeDocument(tikz::ui::Document *doc, bool closeUrl)
 
 bool DocumentManager::closeAllDocuments(bool closeUrl)
 {
-    for (auto doc : qAsConst(m_documents)) {
+    for (auto doc : std::as_const(m_documents)) {
         closeDocument(doc, closeUrl);
     }
     return true;
@@ -136,7 +136,7 @@ bool DocumentManager::closeAllDocuments(bool closeUrl)
 QVector<tikz::ui::Document *> DocumentManager::modifiedDocumentList()
 {
     QVector<tikz::ui::Document *> modified;
-    for (auto doc : qAsConst(m_documents)) {
+    for (auto doc : std::as_const(m_documents)) {
         if (doc->isModified()) {
             modified.append(doc);
         }
@@ -148,7 +148,7 @@ bool DocumentManager::queryCloseDocuments(MainWindow * w)
 {
 #if 0
     int docCount = m_documents.count();
-    for (tikz::ui::Document * doc : qAsConst(m_documents)) {
+    for (tikz::ui::Document * doc : std::as_const(m_documents)) {
         if (doc->url().isEmpty() && doc->isModified()) {
             int msgres = QMessageBox::warningYesNoCancel(w,
                          tr("<p>The document '%1' has been modified, but not saved.</p>"
@@ -194,7 +194,7 @@ bool DocumentManager::queryCloseDocuments(MainWindow * w)
 
 void DocumentManager::saveAll()
 {
-    for (tikz::ui::Document * doc : qAsConst(m_documents))
+    for (tikz::ui::Document * doc : std::as_const(m_documents))
     if (doc->isModified()) {
         doc->save();
     }
@@ -203,7 +203,7 @@ void DocumentManager::saveAll()
 void DocumentManager::reloadAll()
 {
     // reload all docs that are NOT modified on disk
-    for (tikz::ui::Document * doc : qAsConst(m_documents)) {
+    for (tikz::ui::Document * doc : std::as_const(m_documents)) {
         doc->reload();
     }
 }

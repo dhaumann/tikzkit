@@ -57,6 +57,11 @@ EditorPrivate::EditorPrivate(QPointer<tikz::ui::EditorPrivate> &staticInstance)
 
 EditorPrivate::~EditorPrivate()
 {
+    // Documents are children of this and unregister themselves on destruction.
+    // Delete them here, since m_documents is gone once ~QObject() is reached.
+    while (!m_documents.isEmpty()) {
+        delete m_documents.last();
+    }
 }
 
 tikz::ui::Document * EditorPrivate::createDocument(QObject *parent)

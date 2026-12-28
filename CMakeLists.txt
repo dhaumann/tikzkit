@@ -12,8 +12,8 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt5 "5.15.2" NO_MODULE REQUIRED Core Widgets Svg Test)
-add_definitions(-DQT_DISABLE_DEPRECATED_BEFORE=0x050f00)
+find_package(Qt6 "6.2" NO_MODULE REQUIRED Core Widgets Svg Test)
+add_definitions(-DQT_DISABLE_DEPRECATED_BEFORE=0x060000)
 add_definitions(
     #-DQT_NO_CAST_FROM_ASCII
     -DQT_NO_CAST_TO_ASCII

@@ -174,8 +174,8 @@ void Renderer::mouseMoveEvent(QMouseEvent* event)
     m_hRuler->setOrigin(m_hRuler->mapFromGlobal(viewport()->mapToGlobal(mapFromScene(QPointF(0, 0)))).x());
     m_vRuler->setOrigin(m_vRuler->mapFromGlobal(viewport()->mapToGlobal(mapFromScene(QPointF(0, 0)))).y());
 
-    m_hRuler->setMousePos(event->globalPos());
-    m_vRuler->setMousePos(event->globalPos());
+    m_hRuler->setMousePos(event->globalPosition().toPoint());
+    m_vRuler->setMousePos(event->globalPosition().toPoint());
 
     // track last mouse position
     m_lastMousePos = event->pos();

@@ -50,7 +50,7 @@ QGraphicsScene * AnchorManager::scene() const
 void AnchorManager::clear()
 {
     // just remove all anchors
-    for (NodeItem * node : qAsConst(m_nodes)) {
+    for (NodeItem * node : std::as_const(m_nodes)) {
         Q_ASSERT(m_handleMap.contains(node));
         qDeleteAll(m_handleMap[node]);
         m_handleMap.remove(node);
@@ -66,9 +66,9 @@ void AnchorManager::clear()
 
 void AnchorManager::hideAnchors()
 {
-    for (NodeItem * node : qAsConst(m_nodes)) {
+    for (NodeItem * node : std::as_const(m_nodes)) {
         Q_ASSERT(m_handleMap.contains(node));
-        for (AnchorHandle * handle : qAsConst(m_handleMap[node])) {
+        for (AnchorHandle * handle : std::as_const(m_handleMap[node])) {
             handle->hide();
         }
     }
@@ -76,9 +76,9 @@ void AnchorManager::hideAnchors()
 
 void AnchorManager::showAnchors()
 {
-    for (NodeItem * node : qAsConst(m_nodes)) {
+    for (NodeItem * node : std::as_const(m_nodes)) {
         Q_ASSERT(m_handleMap.contains(node));
-        for (AnchorHandle * handle : qAsConst(m_handleMap[node])) {
+        for (AnchorHandle * handle : std::as_const(m_handleMap[node])) {
             handle->show();
         }
     }

@@ -12,7 +12,7 @@ set(qtpropertybrowser_SOURCES
 )
 
 set(qtpropertybrowser_RESOURCES qtpropertybrowser.qrc)
-qt5_add_resources(qtpropertybrowser_RESOURCES_RCC ${qtpropertybrowser_RESOURCES})
+qt6_add_resources(qtpropertybrowser_RESOURCES_RCC ${qtpropertybrowser_RESOURCES})
 
 add_library(qtpropertybrowser STATIC
     ${qtpropertybrowser_SOURCES}
@@ -20,11 +20,14 @@ add_library(qtpropertybrowser STATIC
     ${qtpropertybrowser_FORMS_HEADERS}
 )
 
-target_compile_features(qtpropertybrowser PRIVATE cxx_std_14)
+target_compile_features(qtpropertybrowser PRIVATE cxx_std_17)
+
+# static library is linked into the shared library tikzkitui
+set_target_properties(qtpropertybrowser PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 target_link_libraries(qtpropertybrowser
-    Qt5::Core
-    Qt5::Widgets
+    Qt6::Core
+    Qt6::Widgets
 )
 
 # kate: indent-width 4; replace-tabs on;

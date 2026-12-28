@@ -23,12 +23,12 @@
 
 #include <QObject>
 #include <QPointer>
-#include <QRegExp>
+#include <QRegularExpression>
 #include <QVector>
 
 class QComboBox;
 class QPinchGesture;
-class QRegExpValidator;
+class QRegularExpressionValidator;
 class QTimeLine;
 
 namespace tikz {
@@ -94,8 +94,8 @@ private:
     qreal m_gestureStartScale = 0.0;
     QVector<qreal> m_zoomFactors;
     QPointer<QComboBox> m_comboBox;
-    QRegExp m_inputRegExp;
-    QRegExpValidator *m_inputValidator = nullptr;
+    QRegularExpression m_inputRegExp;
+    QRegularExpressionValidator *m_inputValidator = nullptr;
 };
 
 }
