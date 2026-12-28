@@ -572,6 +572,10 @@ Entity * Document::createEntity(const Uid & uid, EntityType type)
     // insert entity into hash map
     d->entityMap.insert(uid, e);
 
+    // make sure uniqueId() never returns an id that is already in use, since
+    // the uid may come from outside, e.g. when loading a document
+    d->nextId = qMax(d->nextId, uid.id() + 1);
+
     // propagate changed signal
     connect(e, &ConfigObject::changed, this, &ConfigObject::emitChangedIfNeeded);
 
