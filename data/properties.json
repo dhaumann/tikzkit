@@ -3,7 +3,7 @@
         "objectName" : {
             "type" : "string",
             "title" : "Name",
-            "description" : "Internal entity ID",
+            "description" : "TikZ object name",
             "modified" : "objectNameSet",
             "reset" : "unsetObjectName"
         },
