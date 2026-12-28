@@ -45,6 +45,9 @@ Entity::Entity(const Uid & uid)
 {
     Q_ASSERT(uid.isValid());
     d->uid = uid;
+
+    // the name is part of the TikZ code
+    connect(this, &QObject::objectNameChanged, this, &ConfigObject::emitChangedIfNeeded);
 }
 
 Entity::~Entity()
