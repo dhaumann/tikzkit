@@ -52,7 +52,7 @@ add_test(NAME TikzDocumentTest COMMAND TikzDocumentTest)
 option(SHAPE_TEST_PDFLATEX "Create the TeX images in ShapeTest (slow)" ON)
 set(SHAPES_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/data/shapes)
 set(SHAPES_BUILD_DIR ${CMAKE_CURRENT_BINARY_DIR}/data/shapes)
-add_executable(ShapeTest ShapeTest.cpp ShapeParser.cpp)
+add_executable(ShapeTest ShapeTest.cpp ShapeParser.cpp ImageDiffer.cpp)
 target_link_libraries(ShapeTest Qt6::Core Qt6::Widgets Qt6::Test tikzkitcore tikzkitui)
 target_compile_definitions(ShapeTest PRIVATE
     SHAPES_SOURCE_DIR="${SHAPES_SOURCE_DIR}"

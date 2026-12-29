@@ -32,8 +32,13 @@
  *
  * The TeX tools run in the subfolder tex/, which is cleared at each start.
  *
- * <name>.ref has to be equal to the one in the source folder. The images are
- * not compared yet.
+ * <name>.ref has to be equal to the one in the source folder. Then, the images
+ * are compared, see ImageDiffer:
+ * - <name>.png with <name>.png in the source folder: did our drawing change?
+ * - <name>.png with <name>.tex.png in the source folder: do we draw like TikZ?
+ * - <name>.tex.png with <name>.tex.png in the source folder: did TeX change?
+ * If images differ, the differences are saved as <name>.diff.png,
+ * <name>.diff-tex.png, and <name>.tex.diff.png, respectively.
  *
  * The images are cropped. To be able to align them, the text "Origin" in the
  * png file contains the position of the TikZ coordinate (0, 0) in pixels.
@@ -49,6 +54,9 @@ private Q_SLOTS:
 
     void testParserErrors_data();
     void testParserErrors();
+
+    void testImageDiffer_data();
+    void testImageDiffer();
 
     void testShapes_data();
     void testShapes();

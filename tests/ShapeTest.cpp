@@ -18,6 +18,7 @@
  */
 
 #include "ShapeTest.h"
+#include "ImageDiffer.h"
 #include "ShapeParser.h"
 
 #include <tikz/core/Node.h>
@@ -50,6 +51,13 @@ static const qreal s_border = 20;
 
 // all TeX tools run in this folder, since they create a lot of files
 static const QString s_texDir = QStringLiteral(SHAPES_BUILD_DIR "/tex");
+
+// The same program draws the same pixels. Only allow rounding differences.
+static const ImageDiffer s_strictDiffer(0, 8, 0);
+
+// TikzKit and TeX use different anti-aliasing. All correct images had at most 3
+// wrong pixels, whereas a single misplaced edge has more than 200.
+static const ImageDiffer s_texDiffer(1, 64, 10);
 
 static bool writeFile(const QString & fileName, const QString & text)
 {
@@ -196,6 +204,28 @@ static bool renderTex(const QString & tikzCode, const QString & name, const QStr
     return saveCropped(QImage(dir.filePath(name + ".png")), origin * s_scale, fileName);
 }
 
+/**
+ * Compare the image @p fileName with @p refFileName. Returns an empty string if
+ * they match. Otherwise, the differences are saved to @p diffFileName.
+ */
+static QString compareImages(ImageDiffer differ, const QString & fileName, const QString & refFileName,
+                             const QString & diffFileName)
+{
+    if (!QFile::exists(refFileName)) {
+        return refFileName + " is missing. Run ShapeTest with -DSHAPE_TEST_PDFLATEX=ON, then: make update_shapes\n";
+    }
+    if (differ.compare(fileName, refFileName)) {
+        return QString();
+    }
+
+    QString error = QString("%1\n    image:     %2\n    reference: %3\n")
+                        .arg(differ.errorString(), fileName, refFileName);
+    if (differ.diffImage().save(diffFileName)) {
+        error += "    diff:      " + diffFileName + '\n';
+    }
+    return error;
+}
+
 static bool hasProgram(const QString & program)
 {
     return !QStandardPaths::findExecutable(program).isEmpty();
@@ -250,6 +280,56 @@ void ShapeTest::testParserErrors()
     QVERIFY2(parser.errorString().startsWith(fileName + error), qPrintable(parser.errorString()));
 }
 
+void ShapeTest::testImageDiffer_data()
+{
+    QTest::addColumn<QRect>("rect");
+    QTest::addColumn<QColor>("color");
+    QTest::addColumn<QString>("origin");
+    QTest::addColumn<bool>("strictResult");
+    QTest::addColumn<bool>("texResult");
+
+    // the reference is a black rectangle (10, 10, 20 x 20), with the origin at (5, 5)
+    const QRect rect(10, 10, 20, 20);
+    QTest::newRow("equal") << rect << QColor(0, 0, 0) << "5 5" << true << true;
+    QTest::newRow("rounding") << rect << QColor(8, 8, 8) << "5 5" << true << true;
+    QTest::newRow("similar color") << rect << QColor(0, 0, 60) << "5 5" << false << true;
+    QTest::newRow("wrong color") << rect << QColor(0, 0, 80) << "5 5" << false << false;
+    QTest::newRow("moved by 1") << rect.translated(1, 0) << QColor(0, 0, 0) << "5 5" << false << true;
+    QTest::newRow("moved by 2") << rect.translated(2, 0) << QColor(0, 0, 0) << "5 5" << false << false;
+    QTest::newRow("moved with origin") << rect.translated(7, 3) << QColor(0, 0, 0) << "12 8" << true << true;
+    QTest::newRow("too large") << rect.adjusted(0, 0, 2, 0) << QColor(0, 0, 0) << "5 5" << false << false;
+    QTest::newRow("too small") << rect.adjusted(0, 0, -2, 0) << QColor(0, 0, 0) << "5 5" << false << false;
+    QTest::newRow("nothing drawn") << QRect() << QColor(0, 0, 0) << "5 5" << false << false;
+    QTest::newRow("no origin") << rect << QColor(0, 0, 0) << QString() << false << false;
+}
+
+void ShapeTest::testImageDiffer()
+{
+    QFETCH(QRect, rect);
+    QFETCH(QColor, color);
+    QFETCH(QString, origin);
+    QFETCH(bool, strictResult);
+    QFETCH(bool, texResult);
+
+    const auto createImage = [](const QRect & rect, const QColor & color, const QString & origin) {
+        QImage image(50, 40, QImage::Format_RGB32);
+        image.fill(Qt::white);
+        QPainter(&image).fillRect(rect, color);
+        image.setText("Origin", origin);
+        return image;
+    };
+    const QImage refImage = createImage(QRect(10, 10, 20, 20), Qt::black, "5 5");
+    const QImage image = createImage(rect, color, origin);
+
+    ImageDiffer strictDiffer(s_strictDiffer);
+    QCOMPARE(strictDiffer.compare(image, refImage), strictResult);
+    QCOMPARE(strictDiffer.errorString().isEmpty(), strictResult);
+
+    ImageDiffer texDiffer(s_texDiffer);
+    QCOMPARE(texDiffer.compare(image, refImage), texResult);
+    QCOMPARE(texDiffer.errorString().isEmpty(), texResult);
+}
+
 void ShapeTest::testShapes_data()
 {
     QTest::addColumn<QString>("name");
@@ -269,7 +349,7 @@ void ShapeTest::testShapes()
     const QString build = QDir(SHAPES_BUILD_DIR).filePath(name);
 
     // never keep results of previous runs
-    for (const char * suffix : {".ref", ".png", ".tex.png"}) {
+    for (const char * suffix : {".ref", ".png", ".tex.png", ".diff.png", ".diff-tex.png", ".tex.diff.png"}) {
         QFile::remove(build + suffix);
     }
 
@@ -307,7 +387,24 @@ void ShapeTest::testShapes()
     const int exitCode = run("diff", {"-u", source + ".ref", build + ".ref"}, SHAPES_BUILD_DIR, &output);
     QVERIFY2(exitCode == 0, qPrintable("diff of the TikZ code:\n" + output));
 
-    // TODO: compare the images
+    // Compare the images. The TikZ code did not change, so the TeX image in the
+    // source folder is up to date, even if pdflatex is disabled.
+    QString errors;
+    QString error = compareImages(s_strictDiffer, build + ".png", source + ".png", build + ".diff.png");
+    if (!error.isEmpty()) {
+        errors += "\nThe drawing changed: " + error;
+    }
+    error = compareImages(s_texDiffer, build + ".png", source + ".tex.png", build + ".diff-tex.png");
+    if (!error.isEmpty()) {
+        errors += "\nThe drawing differs from TeX: " + error;
+    }
+    if (QFile::exists(build + ".tex.png")) {
+        error = compareImages(s_strictDiffer, build + ".tex.png", source + ".tex.png", build + ".tex.diff.png");
+        if (!error.isEmpty()) {
+            errors += "\nThe output of TeX changed: " + error;
+        }
+    }
+    QVERIFY2(errors.isEmpty(), qPrintable(errors));
 }
 
 // kate: indent-width 4; replace-tabs on;
