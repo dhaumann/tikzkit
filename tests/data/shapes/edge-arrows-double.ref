@@ -1,0 +1,11 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[semithick, double, double distance=1.5pt, to-to] (0pt, 0pt) -- (3cm, 0mm);
+\draw[semithick, double, double distance=1.5pt, to reversed-to reversed] (0cm, 8mm) -- (3cm, 8mm);
+\draw[semithick, double, double distance=1.5pt, stealth-stealth] (0cm, 16mm) -- (3cm, 16mm);
+\draw[semithick, double, double distance=1.5pt, stealth reversed-stealth reversed] (0cm, 24mm) -- (3cm, 24mm);
+\draw[semithick, double, double distance=1.5pt, latex-latex] (0cm, 32mm) -- (3cm, 32mm);
+\draw[semithick, double, double distance=1.5pt, latex reversed-latex reversed] (0cm, 40mm) -- (3cm, 40mm);
+\draw[semithick, double, double distance=1.5pt, |-|] (0cm, 48mm) -- (3cm, 48mm);
+\draw[semithick, double, double distance=1.5pt, stealth'-stealth'] (0cm, 56mm) -- (3cm, 56mm);
+\draw[semithick, double, double distance=1.5pt, stealth' reversed-stealth' reversed] (0cm, 64mm) -- (3cm, 64mm);
+\end{tikzpicture}

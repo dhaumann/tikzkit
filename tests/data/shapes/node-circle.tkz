@@ -1,0 +1,3 @@
+node a
+    shape = circle
+    minimumWidth = 1cm

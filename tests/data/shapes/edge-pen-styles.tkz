@@ -1,0 +1,53 @@
+# one edge for each pen style
+
+edge (0cm, 0mm) -> (3cm, 0mm)
+    penStyle = solid
+    lineWidth = 0.8pt
+
+edge (0cm, 3mm) -> (3cm, 3mm)
+    penStyle = dotted
+    lineWidth = 0.8pt
+
+edge (0cm, 6mm) -> (3cm, 6mm)
+    penStyle = densely dotted
+    lineWidth = 0.8pt
+
+edge (0cm, 9mm) -> (3cm, 9mm)
+    penStyle = loosely dotted
+    lineWidth = 0.8pt
+
+edge (0cm, 12mm) -> (3cm, 12mm)
+    penStyle = dashed
+    lineWidth = 0.8pt
+
+edge (0cm, 15mm) -> (3cm, 15mm)
+    penStyle = densely dashed
+    lineWidth = 0.8pt
+
+edge (0cm, 18mm) -> (3cm, 18mm)
+    penStyle = loosely dashed
+    lineWidth = 0.8pt
+
+edge (0cm, 21mm) -> (3cm, 21mm)
+    penStyle = dashdotted
+    lineWidth = 0.8pt
+
+edge (0cm, 24mm) -> (3cm, 24mm)
+    penStyle = densely dashdotted
+    lineWidth = 0.8pt
+
+edge (0cm, 27mm) -> (3cm, 27mm)
+    penStyle = loosely dashdotted
+    lineWidth = 0.8pt
+
+edge (0cm, 30mm) -> (3cm, 30mm)
+    penStyle = dashdotdotted
+    lineWidth = 0.8pt
+
+edge (0cm, 33mm) -> (3cm, 33mm)
+    penStyle = densely dashdotdotted
+    lineWidth = 0.8pt
+
+edge (0cm, 36mm) -> (3cm, 36mm)
+    penStyle = loosely dashdotdotted
+    lineWidth = 0.8pt

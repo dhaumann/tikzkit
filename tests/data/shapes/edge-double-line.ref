@@ -1,0 +1,3 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[line width=1pt, double=red, double distance=2pt] (0pt, 0pt) -- (3cm, 1cm);
+\end{tikzpicture}

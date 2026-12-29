@@ -1,0 +1,4 @@
+node a
+    shape = diamond
+    minimumWidth = 2cm
+    minimumHeight = 1cm

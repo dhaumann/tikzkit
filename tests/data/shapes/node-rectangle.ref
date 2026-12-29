@@ -1,0 +1,3 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle, minimum width=2cm, minimum height=1cm,draw] (a) at (0pt, 0pt) {};
+\end{tikzpicture}

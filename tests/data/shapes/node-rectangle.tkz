@@ -1,0 +1,5 @@
+# rectangle with minimum size
+node a
+    shape = rectangle
+    minimumWidth = 2cm
+    minimumHeight = 1cm

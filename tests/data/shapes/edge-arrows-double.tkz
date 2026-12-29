@@ -1,0 +1,64 @@
+# double lines with arrows
+
+edge (0cm, 0mm) -> (3cm, 0mm)
+    arrowTail = to
+    arrowHead = to
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 8mm) -> (3cm, 8mm)
+    arrowTail = to reversed
+    arrowHead = to reversed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 16mm) -> (3cm, 16mm)
+    arrowTail = stealth
+    arrowHead = stealth
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 24mm) -> (3cm, 24mm)
+    arrowTail = stealth reversed
+    arrowHead = stealth reversed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 32mm) -> (3cm, 32mm)
+    arrowTail = latex
+    arrowHead = latex
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 40mm) -> (3cm, 40mm)
+    arrowTail = latex reversed
+    arrowHead = latex reversed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 48mm) -> (3cm, 48mm)
+    arrowTail = |
+    arrowHead = |
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 56mm) -> (3cm, 56mm)
+    arrowTail = stealth'
+    arrowHead = stealth'
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 64mm) -> (3cm, 64mm)
+    arrowTail = stealth' reversed
+    arrowHead = stealth' reversed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt

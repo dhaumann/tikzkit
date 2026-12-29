@@ -1,0 +1,73 @@
+# double lines with each pen style
+
+edge (0cm, 0mm) -> (3cm, 0mm)
+    penStyle = dotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 4mm) -> (3cm, 4mm)
+    penStyle = densely dotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 8mm) -> (3cm, 8mm)
+    penStyle = loosely dotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 12mm) -> (3cm, 12mm)
+    penStyle = dashed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 16mm) -> (3cm, 16mm)
+    penStyle = densely dashed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 20mm) -> (3cm, 20mm)
+    penStyle = loosely dashed
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 24mm) -> (3cm, 24mm)
+    penStyle = dashdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 28mm) -> (3cm, 28mm)
+    penStyle = densely dashdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 32mm) -> (3cm, 32mm)
+    penStyle = loosely dashdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 36mm) -> (3cm, 36mm)
+    penStyle = dashdotdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 40mm) -> (3cm, 40mm)
+    penStyle = densely dashdotdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (0cm, 44mm) -> (3cm, 44mm)
+    penStyle = loosely dashdotdotted
+    lineWidth = 0.6pt
+    doubleLine = true
+    innerLineWidth = 1.5pt

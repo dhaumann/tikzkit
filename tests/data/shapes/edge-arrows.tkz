@@ -1,0 +1,46 @@
+# one edge for each arrow type
+
+edge (0cm, 0mm) -> (2cm, 0mm)
+    arrowTail = to
+    arrowHead = to
+    lineWidth = 1pt
+
+edge (0cm, 5mm) -> (2cm, 5mm)
+    arrowTail = to reversed
+    arrowHead = to reversed
+    lineWidth = 1pt
+
+edge (0cm, 10mm) -> (2cm, 10mm)
+    arrowTail = stealth
+    arrowHead = stealth
+    lineWidth = 1pt
+
+edge (0cm, 15mm) -> (2cm, 15mm)
+    arrowTail = stealth reversed
+    arrowHead = stealth reversed
+    lineWidth = 1pt
+
+edge (0cm, 20mm) -> (2cm, 20mm)
+    arrowTail = latex
+    arrowHead = latex
+    lineWidth = 1pt
+
+edge (0cm, 25mm) -> (2cm, 25mm)
+    arrowTail = latex reversed
+    arrowHead = latex reversed
+    lineWidth = 1pt
+
+edge (0cm, 30mm) -> (2cm, 30mm)
+    arrowTail = |
+    arrowHead = |
+    lineWidth = 1pt
+
+edge (0cm, 35mm) -> (2cm, 35mm)
+    arrowTail = stealth'
+    arrowHead = stealth'
+    lineWidth = 1pt
+
+edge (0cm, 40mm) -> (2cm, 40mm)
+    arrowTail = stealth' reversed
+    arrowHead = stealth' reversed
+    lineWidth = 1pt

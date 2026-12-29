@@ -1,0 +1,14 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[semithick, dotted, double, double distance=1.5pt] (0pt, 0pt) -- (3cm, 0mm);
+\draw[semithick, densely dotted, double, double distance=1.5pt] (0cm, 4mm) -- (3cm, 4mm);
+\draw[semithick, loosely dotted, double, double distance=1.5pt] (0cm, 8mm) -- (3cm, 8mm);
+\draw[semithick, dashed, double, double distance=1.5pt] (0cm, 12mm) -- (3cm, 12mm);
+\draw[semithick, densely dashed, double, double distance=1.5pt] (0cm, 16mm) -- (3cm, 16mm);
+\draw[semithick, loosely dashed, double, double distance=1.5pt] (0cm, 20mm) -- (3cm, 20mm);
+\draw[semithick, dashdotted, double, double distance=1.5pt] (0cm, 24mm) -- (3cm, 24mm);
+\draw[semithick, densely dashdotted, double, double distance=1.5pt] (0cm, 28mm) -- (3cm, 28mm);
+\draw[semithick, loosely dashdotted, double, double distance=1.5pt] (0cm, 32mm) -- (3cm, 32mm);
+\draw[semithick, dashdotdotted, double, double distance=1.5pt] (0cm, 36mm) -- (3cm, 36mm);
+\draw[semithick, densely dashdotdotted, double, double distance=1.5pt] (0cm, 40mm) -- (3cm, 40mm);
+\draw[semithick, loosely dashdotdotted, double, double distance=1.5pt] (0cm, 44mm) -- (3cm, 44mm);
+\end{tikzpicture}

@@ -1,0 +1,3 @@
+node a
+    shape = rectangle
+    text = $\int f(x) dx$

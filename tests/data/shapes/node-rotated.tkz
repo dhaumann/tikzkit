@@ -1,0 +1,9 @@
+node a
+    pos = (1cm, 2cm)
+    shape = rectangle
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    rotation = 30
+    lineWidth = 2pt
+    penColor = blue
+    fillColor = #ffcccc

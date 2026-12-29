@@ -1,0 +1,5 @@
+edge (0cm, 0cm) -> (3cm, 1cm)
+    doubleLine = true
+    lineWidth = 1pt
+    innerLineWidth = 2pt
+    innerLineColor = red

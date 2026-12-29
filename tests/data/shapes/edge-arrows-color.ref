@@ -1,0 +1,11 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[thin, draw=blue, to-to] (0pt, 0pt) -- (2cm, 0mm);
+\draw[thin, draw=blue, to reversed-to reversed] (0cm, 5mm) -- (2cm, 5mm);
+\draw[thin, draw=blue, stealth-stealth] (0cm, 10mm) -- (2cm, 10mm);
+\draw[thin, draw=blue, stealth reversed-stealth reversed] (0cm, 15mm) -- (2cm, 15mm);
+\draw[thin, draw=blue, latex-latex] (0cm, 20mm) -- (2cm, 20mm);
+\draw[thin, draw=blue, latex reversed-latex reversed] (0cm, 25mm) -- (2cm, 25mm);
+\draw[thin, draw=blue, |-|] (0cm, 30mm) -- (2cm, 30mm);
+\draw[thin, draw=blue, stealth'-stealth'] (0cm, 35mm) -- (2cm, 35mm);
+\draw[thin, draw=blue, stealth' reversed-stealth' reversed] (0cm, 40mm) -- (2cm, 40mm);
+\end{tikzpicture}

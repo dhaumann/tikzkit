@@ -1,0 +1,3 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=2pt, draw=blue, fill=red!20, rectangle, minimum width=2cm, minimum height=1cm, rotate=30,draw] (a) at (1cm, 2cm) {};
+\end{tikzpicture}
