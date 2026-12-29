@@ -24,6 +24,7 @@
 #include "TexGenerator.h"
 
 #include <tikz/core/Node.h>
+#include <tikz/core/Style.h>
 
 #include <QDebug>
 
@@ -40,10 +41,22 @@ NodeTextPrivate::NodeTextPrivate(NodeItem* nodeItem, NodeText* nodeText)
 
     connect(&texGenerator, SIGNAL(svgReady(QString)), this, SLOT(readSvgFile(QString)));
     connect(this, SIGNAL(svgChanged()), nodeItem->node(), SIGNAL(changed()));
+    connect(nodeItem->node(), SIGNAL(changed()), this, SLOT(updateImage()));
 }
 
-void NodeTextPrivate::updateCache()
+void NodeTextPrivate::updateImage()
 {
+    const QString newText = node->node()->text();
+    const tikz::TextAlignment newTextAlign = node->style()->textAlign();
+
+    // creating an image is slow, therefore ignore all other changes
+    if (newText == text && (newTextAlign == textAlign || newText.isEmpty())) {
+        return;
+    }
+
+    text = newText;
+    textAlign = newTextAlign;
+    texGenerator.generateImage(text, textAlign);
 }
 
 void NodeTextPrivate::readSvgFile(const QString& file)

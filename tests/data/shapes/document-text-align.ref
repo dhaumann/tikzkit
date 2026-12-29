@@ -1,0 +1,4 @@
+\begin{tikzpicture}[very thick, align=right]
+\node[rectangle,draw] (a) at (0pt, 0pt) {a long line\\short};
+\node[align=left, rectangle,draw] (b) at (3cm, 0cm) {a long line\\short};
+\end{tikzpicture}

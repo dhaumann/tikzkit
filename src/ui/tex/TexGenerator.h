@@ -20,6 +20,8 @@
 #ifndef TIKZ_TEX_GENERATOR_H
 #define TIKZ_TEX_GENERATOR_H
 
+#include <tikz/core/tikz.h>
+
 #include <QObject>
 #include <QPixmap>
 #include <QProcess>
@@ -49,7 +51,11 @@ class TexGenerator : public QObject
         QString svgFile();
 
     public Q_SLOTS:
-        void generateImage(const QString& texCode);
+        /**
+         * Create an image of @p texCode in the background, and emit svgReady()
+         * when done. If an image is still being created, it is discarded.
+         */
+        void generateImage(const QString& texCode, tikz::TextAlignment textAlign);
 
     protected Q_SLOTS:
         void processFinished(int exitCode, QProcess::ExitStatus exitStatus);

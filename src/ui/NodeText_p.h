@@ -25,6 +25,8 @@
 
 #include "TexGenerator.h"
 
+#include <tikz/core/tikz.h>
+
 namespace tex {
     class TexGenerator;
     class PdfRenderer;
@@ -50,13 +52,19 @@ class NodeTextPrivate : public QObject
         QSvgRenderer svgRenderer;
         tex::TexGenerator texGenerator;
 
-    public:
-        void updateCache();
+        // the text and alignment of the current image
+        QString text;
+        tikz::TextAlignment textAlign = tikz::TextAlignment::AlignCenter;
 
     Q_SIGNALS:
         void svgChanged();
 
     public Q_SLOTS:
+        /**
+         * Create a new image, if the text or its alignment changed.
+         */
+        void updateImage();
+
         void readSvgFile(const QString& file);
 };
 

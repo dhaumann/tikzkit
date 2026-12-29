@@ -36,8 +36,6 @@ NodeText::NodeText(NodeItem* node)
 {
     setFlag(QGraphicsItem::ItemIsMovable, false);
     setFlag(QGraphicsItem::ItemIsSelectable, false);
-
-    QObject::connect(node->node(), SIGNAL(textChanged(QString)), &d->texGenerator, SLOT(generateImage(QString)));
 }
 
 NodeText::~NodeText()

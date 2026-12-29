@@ -751,7 +751,7 @@ private:
 
         /**
          * Unset the alignment attribute.
-         * The default value is tikz::NoAlign.
+         * The default value is tikz::TextAlignment::AlignCenter.
          */
         Q_INVOKABLE void unsetTextAlign();
 

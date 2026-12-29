@@ -72,22 +72,28 @@ QString TexGenerator::svgFile()
     return QString();
 }
 
-void TexGenerator::generateImage(const QString& texCode)
+void TexGenerator::generateImage(const QString& texCode, tikz::TextAlignment textAlign)
 {
-    if (!d->process) {
-        d->process = new QProcess(this);
-
-        connect(d->process, SIGNAL(readyReadStandardError()),
-                this, SLOT(outputReady()));
-        connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
-                this, SLOT(processFinished(int, QProcess::ExitStatus)));
-        connect(d->process, SIGNAL(errorOccurred(QProcess::ProcessError)),
-                this, SLOT(processError(QProcess::ProcessError)));
-    } else {
-        if (d->process->state() == QProcess::Running) {
-            d->process->terminate();
+    // Always use a new process, since a running process does not stop immediately
+    if (d->process) {
+        d->process->disconnect(this);
+        if (d->process->state() == QProcess::NotRunning) {
+            d->process->deleteLater();
+        } else {
+            connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
+                    d->process, SLOT(deleteLater()));
+            d->process->kill();
         }
     }
+    d->postProcessRunning = false;
+
+    d->process = new QProcess(this);
+    connect(d->process, SIGNAL(readyReadStandardError()),
+            this, SLOT(outputReady()));
+    connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
+            this, SLOT(processFinished(int, QProcess::ExitStatus)));
+    connect(d->process, SIGNAL(errorOccurred(QProcess::ProcessError)),
+            this, SLOT(processError(QProcess::ProcessError)));
 
     if (d->tempFile) {
         delete d->tempFile;
@@ -110,7 +116,7 @@ void TexGenerator::generateImage(const QString& texCode)
 //         "\\begin{preview}\n"
         "\\small\n"
         "\\begin{tikzpicture}[inner sep=0pt, outer sep=0pt]\n"
-        "\\node[align=center] at (0, 0) {"+ texCode + "};\n"
+        "\\node[align=" + tikz::toString(textAlign) + "] at (0, 0) {" + texCode + "};\n"
         "\\end{tikzpicture}\n"
 //         "\\end{preview}\n"
         "\\end{document}";

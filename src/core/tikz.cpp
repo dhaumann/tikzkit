@@ -109,7 +109,7 @@ Unit toEnum<Unit>(const QString & unit)
 QString toString(tikz::TextAlignment alignment)
 {
     switch (alignment) {
-        case TextAlignment::NoAlign: return "none";
+        case TextAlignment::AlignNone: return "none";
         case TextAlignment::AlignLeft: return "left";
         case TextAlignment::AlignCenter: return "center";
         case TextAlignment::AlignRight: return "right";
@@ -124,7 +124,7 @@ template<>
 TextAlignment toEnum<TextAlignment>(const QString & alignment)
 {
     if (alignment == "none") {
-        return TextAlignment::NoAlign;
+        return TextAlignment::AlignNone;
     } else if (alignment == "left") {
         return TextAlignment::AlignLeft;
     } else if (alignment == "center") {
@@ -137,7 +137,7 @@ TextAlignment toEnum<TextAlignment>(const QString & alignment)
 
     Q_ASSERT(false);
 
-    return TextAlignment::NoAlign;
+    return TextAlignment::AlignNone;
 }
 
 QString toString(tikz::Shape shape)

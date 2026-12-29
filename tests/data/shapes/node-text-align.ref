@@ -1,0 +1,8 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle,draw] (a) at (0pt, 0pt) {a long line\\short};
+\node[align=left, rectangle,draw] (b) at (3cm, 0cm) {a long line\\short};
+\node[align=center, rectangle,draw] (c) at (6cm, 0cm) {a long line\\short};
+\node[align=right, rectangle,draw] (d) at (0cm, -1.5cm) {a long line\\short};
+\node[align=justify, rectangle,draw] (e) at (3cm, -1.5cm) {a long line\\short};
+\node[align=none, rectangle,draw] (f) at (6cm, -1.5cm) {a long line\\short};
+\end{tikzpicture}

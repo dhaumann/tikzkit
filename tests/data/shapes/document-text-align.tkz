@@ -1,0 +1,15 @@
+# the text alignment of the document applies to all nodes, unless they have their own
+
+document
+    textAlign = right
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    text = a long line\\short
+
+node b
+    pos = (3cm, 0cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = left

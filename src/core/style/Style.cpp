@@ -122,7 +122,7 @@ public:
 //
 public:
     // Node styles
-    TextAlignment textAlign = tikz::TextAlignment::NoAlign;
+    TextAlignment textAlign = tikz::TextAlignment::AlignCenter;
     Shape shape = tikz::Shape::ShapeRectangle;
     tikz::Value innerSep = s_defaultInnerSep;
     tikz::Value outerSep = 0.5_pt; // 0.5 \pgflinewidth
@@ -1249,7 +1249,7 @@ TextAlignment Style::textAlign() const
         return style->textAlign();
     }
 
-    return TextAlignment::NoAlign;
+    return d->textAlign;
 }
 
 bool Style::textAlignSet() const
@@ -1271,7 +1271,7 @@ void Style::unsetTextAlign()
     if (propertySet(s_align)) {
         ConfigTransaction transaction(this);
         removeProperty(s_align);
-        d->textAlign = TextAlignment::NoAlign;
+        d->textAlign = TextAlignment::AlignCenter;
     }
 }
 

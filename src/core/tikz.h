@@ -161,7 +161,7 @@ TIKZKITCORE_EXPORT Unit toEnum<Unit>(const QString & unit);
  * TextAlignment, following the TikZ text alignment options.
  */
 enum class TextAlignment : int {
-    NoAlign = 0,
+    AlignNone = 0, // no line breaks
     AlignLeft,
     AlignCenter,
     AlignRight,

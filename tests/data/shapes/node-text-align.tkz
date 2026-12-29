@@ -1,0 +1,36 @@
+# all text alignments, centered by default. "none" ignores the line break
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    text = a long line\\short
+
+node b
+    pos = (3cm, 0cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = left
+
+node c
+    pos = (6cm, 0cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = center
+
+node d
+    pos = (0cm, -1.5cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = right
+
+node e
+    pos = (3cm, -1.5cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = justify
+
+node f
+    pos = (6cm, -1.5cm)
+    shape = rectangle
+    text = a long line\\short
+    textAlign = none
