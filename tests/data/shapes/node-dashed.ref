@@ -1,0 +1,14 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=1pt, dashed, rectangle, minimum width=2cm, minimum height=1.2cm,draw] (a) at (0pt, 0pt) {};
+\node[line width=1pt, dashed, circle, minimum width=1.6cm,draw] (b) at (2.5cm, 0cm) {};
+\node[line width=1pt, dashed, ellipse, minimum width=2cm, minimum height=1.2cm,draw] (c) at (5cm, 0cm) {};
+\node[line width=1pt, dashed, diamond, minimum width=2cm, minimum height=1.2cm,draw] (d) at (7.5cm, 0cm) {};
+\node[line width=1pt, dashdotted, rectangle, minimum width=2cm, minimum height=1.2cm,draw] (e) at (0cm, -2cm) {};
+\node[line width=1pt, dashdotted, circle, minimum width=1.6cm,draw] (f) at (2.5cm, -2cm) {};
+\node[line width=1pt, dashdotted, ellipse, minimum width=2cm, minimum height=1.2cm,draw] (g) at (5cm, -2cm) {};
+\node[line width=1pt, dashdotted, diamond, minimum width=2cm, minimum height=1.2cm,draw] (h) at (7.5cm, -2cm) {};
+\node[line width=1pt, dashed, rectangle, minimum width=2cm, minimum height=1.2cm, rotate=30,draw] (i) at (0cm, -4cm) {};
+\node[line width=1pt, dashed, circle, minimum width=1.6cm, rotate=30,draw] (j) at (2.5cm, -4cm) {};
+\node[line width=1pt, dashed, ellipse, minimum width=2cm, minimum height=1.2cm, rotate=30,draw] (k) at (5cm, -4cm) {};
+\node[line width=1pt, dashed, diamond, minimum width=2cm, minimum height=1.2cm, rotate=30,draw] (l) at (7.5cm, -4cm) {};
+\end{tikzpicture}

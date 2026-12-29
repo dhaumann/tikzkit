@@ -1,0 +1,98 @@
+# dashed borders: the dashes start at the same point and run in the same direction as in TikZ
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+
+node b
+    pos = (2.5cm, 0cm)
+    shape = circle
+    minimumWidth = 1.6cm
+    lineWidth = 1pt
+    penStyle = dashed
+
+node c
+    pos = (5cm, 0cm)
+    shape = ellipse
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+
+node d
+    pos = (7.5cm, 0cm)
+    shape = diamond
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+
+node e
+    pos = (0cm, -2cm)
+    shape = rectangle
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashdotted
+
+node f
+    pos = (2.5cm, -2cm)
+    shape = circle
+    minimumWidth = 1.6cm
+    lineWidth = 1pt
+    penStyle = dashdotted
+
+node g
+    pos = (5cm, -2cm)
+    shape = ellipse
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashdotted
+
+node h
+    pos = (7.5cm, -2cm)
+    shape = diamond
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashdotted
+
+node i
+    pos = (0cm, -4cm)
+    shape = rectangle
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+    rotation = 30
+
+node j
+    pos = (2.5cm, -4cm)
+    shape = circle
+    minimumWidth = 1.6cm
+    lineWidth = 1pt
+    penStyle = dashed
+    rotation = 30
+
+node k
+    pos = (5cm, -4cm)
+    shape = ellipse
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+    rotation = 30
+
+node l
+    pos = (7.5cm, -4cm)
+    shape = diamond
+    minimumWidth = 2cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    penStyle = dashed
+    rotation = 30

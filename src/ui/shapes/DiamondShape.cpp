@@ -76,10 +76,11 @@ QPainterPath DiamondShape::shape() const
     const qreal rx = size.width();
     const qreal ry = size.height();
 
+    // same start and direction as in pgf, this matters for dashed lines
     QPainterPath path;
-    path.moveTo(-rx, 0);
+    path.moveTo(rx, 0);
     path.lineTo(0, ry);
-    path.lineTo(rx, 0);
+    path.lineTo(-rx, 0);
     path.lineTo(0, -ry);
     path.closeSubpath();
     return path;
