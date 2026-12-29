@@ -44,6 +44,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+#include <algorithm>
+#include <vector>
+
 namespace tikz {
 namespace core {
 
@@ -88,6 +91,28 @@ class DocumentPrivate
         qint64 uniqueId()
         {
             return nextId++;
+        }
+
+        // helper to get the default name of a new node "n<number>": the smallest
+        // number starting at 1 that is not yet used as name by another node
+        QString nextNodeName() const
+        {
+            std::vector<QString> names;
+            names.reserve(entities.size());
+            for (auto entity : entities) {
+                if (qobject_cast<Node *>(entity)) {
+                    names.push_back(entity->objectName());
+                }
+            }
+            std::sort(names.begin(), names.end());
+
+            int number = 1;
+            QString name = QStringLiteral("n1");
+            while (std::binary_search(names.begin(), names.end(), name)) {
+                ++number;
+                name = QLatin1Char('n') + QString::number(number);
+            }
+            return name;
         }
 
         QString docName = QString("Untitled");
@@ -552,7 +577,7 @@ Entity * Document::createEntity(const Uid & uid, EntityType type)
         }
         case EntityType::Node: {
             e = new Node(uid);
-            e->setObjectName("Node " + uid.toString());
+            e->setObjectName(d->nextNodeName());
             break;
         }
         case EntityType::Path: {
@@ -698,6 +723,58 @@ QVector<Uid> Document::entities() const
         entityList.append(entity->uid());
     }
     return entityList;
+}
+
+bool Document::isValidName(const Uid & uid, const QString & name, QString * errorString) const
+{
+    auto fail = [errorString](const QString & reason) {
+        if (errorString) {
+            *errorString = reason;
+        }
+        return false;
+    };
+
+    const auto it = d->entityMap.constFind(uid);
+    if (it == d->entityMap.constEnd()) {
+        return fail(tr("This object cannot have a name."));
+    }
+
+    const EntityType type = it.value()->entityType();
+    if (name.isEmpty()) {
+        return type == EntityType::Node ? fail(tr("The name must not be empty.")) : true;
+    }
+
+    // special characters of TeX, followed by the ones of TikZ:
+    // nodes are used in coordinates, all others are used as pgfkeys
+    const QString invalidChars = QLatin1String("\\{}%#$&~^")
+        + (type == EntityType::Node ? QLatin1String(".,:()[]|") : QLatin1String("/=,[]"));
+    for (const QChar c : name) {
+        if (invalidChars.contains(c) || !c.isPrint()) {
+            return fail(tr("The name must not contain the character '%1'.").arg(c));
+        }
+    }
+
+    for (auto entity : std::as_const(d->entities)) {
+        if (entity != it.value() && entity->entityType() == type && entity->objectName() == name) {
+            return fail(tr("The name '%1' is already used.").arg(name));
+        }
+    }
+
+    return true;
+}
+
+bool Document::renameEntity(const Uid & uid, const QString & name, QString * errorString)
+{
+    const QString newName = name.trimmed();
+    if (!isValidName(uid, newName, errorString)) {
+        return false;
+    }
+
+    if (uid.entity()->objectName() != newName) {
+        addUndoItem(new UndoSetProperty(uid, "objectName", newName));
+    }
+
+    return true;
 }
 
 

@@ -45,6 +45,7 @@ add_test(NAME EdgeTest COMMAND EdgeTest)
 set(TikzDocumentSrc tikzdocumenttest.cpp)
 add_executable(TikzDocumentTest ${TikzDocumentSrc})
 target_link_libraries(TikzDocumentTest Qt6::Core Qt6::Test tikzkitcore tikzkitui)
+target_include_directories(TikzDocumentTest PRIVATE ${CMAKE_SOURCE_DIR}/src/qtpropertybrowser/src)
 add_test(NAME TikzDocumentTest COMMAND TikzDocumentTest)
 
 # kate: indent-width 4; replace-tabs on;

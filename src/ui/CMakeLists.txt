@@ -78,6 +78,7 @@ set(tikzkitui_SOURCES
     propertybrowser/OpacityPropertyManager.cpp
     propertybrowser/OpacityEditorFactory.cpp
     propertybrowser/OpacityEditor.cpp
+    propertybrowser/NameEditorFactory.cpp
     propertybrowser/UidPropertyManager.cpp
 )
 

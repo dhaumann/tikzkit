@@ -1,5 +1,6 @@
 #include "documenttest.h"
 
+#include <QtTest/QSignalSpy>
 #include <QtTest/QTest>
 #include <QDebug>
 #include <QTemporaryDir>
@@ -8,6 +9,8 @@
 
 #include <tikz/core/Document.h>
 #include <tikz/core/Node.h>
+#include <tikz/core/EdgePath.h>
+#include <tikz/core/MetaPos.h>
 #include <tikz/core/Path.h>
 #include <tikz/core/Style.h>
 
@@ -125,6 +128,162 @@ void DocumentTest::testCreateEntityAfterLoad()
     QVERIFY(!loadedUids.contains(node->uid()));
     QVERIFY(!loadedUids.contains(node->styleUid()));
     QCOMPARE(loaded.entities().size(), loadedUids.size() + 2);
+}
+
+void DocumentTest::testEntityOrderAfterLoad()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QUrl url = QUrl::fromLocalFile(dir.filePath("order.tikzkit"));
+
+    tikz::core::Document doc;
+    QVector<qint64> nodeIds;
+    QVector<qint64> pathIds;
+    for (int i = 0; i < 20; ++i) {
+        auto node = doc.createNode();
+        node->setText(QString("text %1").arg(i));
+        nodeIds.append(node->uid().id());
+        pathIds.append(doc.createPath()->uid().id());
+    }
+    QVERIFY(doc.saveAs(url));
+
+    tikz::core::Document loaded;
+    QVERIFY(loaded.load(url));
+
+    auto toIds = [](const QVector<tikz::core::Uid> & uids) {
+        QVector<qint64> ids;
+        for (const auto & uid : uids) {
+            ids.append(uid.id());
+        }
+        return ids;
+    };
+    QCOMPARE(toIds(doc.nodes()), nodeIds);
+    QCOMPARE(toIds(doc.paths()), pathIds);
+    QCOMPARE(toIds(loaded.nodes()), nodeIds);
+    QCOMPARE(toIds(loaded.paths()), pathIds);
+    QCOMPARE(loaded.tikzCode(), doc.tikzCode());
+}
+
+void DocumentTest::testTikzCodeNodeNames()
+{
+    tikz::core::Document doc;
+    auto a = doc.createNode();
+    auto b = doc.createNode();
+    auto c = doc.createNode();
+    a->setText("a");
+    b->setText("b");
+    c->setText("c");
+
+    auto edge = qobject_cast<tikz::core::EdgePath *>(doc.createPath());
+    QVERIFY(edge);
+    edge->setStartNode(b);
+    edge->setEndNode(c);
+    edge->setEndAnchor("north east");
+
+    // by default, nodes are named n1, n2, n3, ..., independent of their Uid
+    QString code = doc.tikzCode();
+    QVERIFY(code.contains("(n1) at (0pt, 0pt) {a};"));
+    QVERIFY(code.contains("(n2) at (0pt, 0pt) {b};"));
+    QVERIFY(code.contains("(n3) at (0pt, 0pt) {c};"));
+    QVERIFY(code.contains("(n2) -- (n3.north east);"));
+
+    // coordinates that do not refer to a node are not affected
+    edge->setStartPos(tikz::Pos(1, 2, tikz::Unit::Centimeter));
+    QVERIFY(doc.tikzCode().contains("(1cm, 2cm) -- (n3.north east);"));
+    edge->setStartNode(b);
+
+    // deleting a node does not rename other nodes
+    const auto uid = a->uid();
+    doc.deleteEntity(a);
+    code = doc.tikzCode();
+    QVERIFY(!code.contains("(n1)"));
+    QVERIFY(code.contains("(n2) at (0pt, 0pt) {b};"));
+    QVERIFY(code.contains("(n3) at (0pt, 0pt) {c};"));
+    QVERIFY(code.contains("(n2) -- (n3.north east);"));
+
+    // undo restores the name
+    doc.undo();
+    QCOMPARE(uid.entity<tikz::core::Node>()->objectName(), QString("n1"));
+
+    // a new node gets the first free name
+    doc.deleteEntity(b);
+    QCOMPARE(doc.createNode()->objectName(), QString("n2"));
+    QCOMPARE(doc.createNode()->objectName(), QString("n4"));
+
+    // changing the name updates the document
+    QSignalSpy spy(&doc, &tikz::core::Document::changed);
+    c->setObjectName("server");
+    QVERIFY(spy.count() > 0);
+    QVERIFY(doc.tikzCode().contains("(server) at (0pt, 0pt) {c};"));
+    QVERIFY(doc.tikzCode().contains("(server.north east);"));
+}
+
+void DocumentTest::testNodeNamesAfterLoad()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QUrl url = QUrl::fromLocalFile(dir.filePath("names.tikzkit"));
+
+    // nodes "n2", "n3" and "server"
+    tikz::core::Document doc;
+    auto first = doc.createNode();
+    doc.createNode();
+    doc.createNode();
+    doc.createNode()->setObjectName("server");
+    doc.deleteEntity(first);
+    QVERIFY(doc.saveAs(url));
+
+    tikz::core::Document loaded;
+    QVERIFY(loaded.load(url));
+    QStringList names;
+    for (const auto & uid : loaded.nodes()) {
+        names.append(uid.entity()->objectName());
+    }
+    QCOMPARE(names, QStringList({"n2", "n3", "server"}));
+}
+
+void DocumentTest::testRenameEntity()
+{
+    tikz::core::Document doc;
+    auto a = doc.createNode();
+    auto b = doc.createNode();
+    auto path = doc.createPath();
+    QString error;
+
+    // valid names, with undo and redo
+    QVERIFY(doc.renameEntity(a->uid(), " web server_1-a ", &error));
+    QVERIFY(error.isEmpty());
+    QCOMPARE(a->objectName(), QString("web server_1-a"));
+    QVERIFY(doc.tikzCode().contains("(web server_1-a) at"));
+    doc.undo();
+    QCOMPARE(a->objectName(), QString("n1"));
+    doc.redo();
+    QCOMPARE(a->objectName(), QString("web server_1-a"));
+
+    // empty, duplicate and invalid names are rejected
+    for (const QString & name : {"", "  ", "n2", "a.b", "a,b", "a:b", "(a", "a)", "a|b", "a{", "a%", "a\\b", "a\nb"}) {
+        error.clear();
+        QVERIFY2(!doc.renameEntity(a->uid(), name, &error), qPrintable(name));
+        QVERIFY(!error.isEmpty());
+        QCOMPARE(a->objectName(), QString("web server_1-a"));
+    }
+
+    // rejected names do not add undo items
+    doc.undo();
+    QCOMPARE(a->objectName(), QString("n1"));
+
+    // keeping the name is fine, and does not add an undo item
+    QVERIFY(doc.redoAvailable());
+    QVERIFY(doc.renameEntity(a->uid(), "n1"));
+    QVERIFY(doc.redoAvailable());
+
+    // names are only unique per entity type, and only nodes need a name
+    QVERIFY(doc.renameEntity(path->uid(), b->objectName()));
+    QVERIFY(doc.renameEntity(path->uid(), ""));
+    QVERIFY(path->objectName().isEmpty());
+
+    // the document has no name
+    QVERIFY(!doc.renameEntity(doc.uid(), "document"));
 }
 
 // kate: indent-width 4; replace-tabs on;

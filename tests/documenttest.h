@@ -16,6 +16,10 @@ private Q_SLOTS:
     void testLoadEmptyDocument();
     void testLoadWithoutPaths();
     void testCreateEntityAfterLoad();
+    void testEntityOrderAfterLoad();
+    void testTikzCodeNodeNames();
+    void testNodeNamesAfterLoad();
+    void testRenameEntity();
 };
 
 #endif // DOCUMENT_TEST_H

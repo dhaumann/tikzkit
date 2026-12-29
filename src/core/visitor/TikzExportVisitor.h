@@ -30,6 +30,7 @@ namespace tikz {
 namespace core {
 
 class Document;
+class MetaPos;
 class Style;
 class Node;
 class Path;
@@ -87,6 +88,13 @@ class TikzExportVisitor : public Visitor
     // helper functions
     //
     private:
+        /**
+         * Returns the TikZ coordinate of @p metaPos, e.g. "(n1.north)".
+         * In contrast to MetaPos::toString(), this uses the
+         * objectName() of the node, and not its Uid.
+         */
+        QString coordinate(const MetaPos & metaPos) const;
+
         QStringList styleOptions(Style * style);
         QStringList edgeStyleOptions(Style * style);
         QStringList nodeStyleOptions(Style * style);

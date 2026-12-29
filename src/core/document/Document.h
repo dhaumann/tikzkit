@@ -314,6 +314,27 @@ class TIKZKITCORE_EXPORT Document : public Entity
          */
         QVector<Uid> entities() const;
 
+        /**
+         * Check whether the entity @p uid can have the name @p name.
+         *
+         * Names are part of the TikZ code. Hence, a name must not contain
+         * characters with a special meaning in TikZ, and it must be unique among
+         * all entities of the same type. Nodes always need a name, all other
+         * entities can have an empty name. The Document itself has no name.
+         *
+         * If @p name is not valid, @p errorString contains the reason.
+         */
+        bool isValidName(const Uid & uid, const QString & name, QString * errorString = nullptr) const;
+
+        /**
+         * Rename the entity @p uid to @p name by adding an undo item.
+         * Leading and trailing spaces are removed.
+         * @return @e false, if the name is not valid. In this case, the entity
+         *         is not changed and @p errorString contains the reason.
+         * @see isValidName()
+         */
+        bool renameEntity(const Uid & uid, const QString & name, QString * errorString = nullptr);
+
     //
     // Node and path creation
     //

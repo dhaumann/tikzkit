@@ -24,6 +24,7 @@
 #include "Path.h"
 #include "EllipsePath.h"
 #include "EdgePath.h"
+#include "MetaPos.h"
 #include "Style.h"
 
 #include <QStringList>
@@ -153,7 +154,7 @@ void TikzExportVisitor::visit(Node * node)
 
     QString cmd = QString("\\node[%1,draw] (%2) at %3 {%4};")
         .arg(options)
-        .arg(node->uid().toString())
+        .arg(node->objectName())
         .arg(node->pos().toString())
         .arg(node->text());
 
@@ -182,8 +183,8 @@ void TikzExportVisitor::visit(Path * path)
             //
             // compute start & end
             //
-            const QString startCoord = edge->startMetaPos().toString();
-            const QString endCoord = edge->endMetaPos().toString();
+            const QString startCoord = coordinate(edge->startMetaPos());
+            const QString endCoord = coordinate(edge->endMetaPos());
 
             //
             // build connection string
@@ -212,7 +213,7 @@ void TikzExportVisitor::visit(Path * path)
             //
             // compute center
             //
-            const QString center = ellipsePath->metaPos().toString();
+            const QString center = coordinate(ellipsePath->metaPos());
 
             //
             // compute radius
@@ -256,6 +257,17 @@ void TikzExportVisitor::visit(Path * path)
 void TikzExportVisitor::visit(Style * style)
 {
     Q_UNUSED(style)
+}
+
+QString TikzExportVisitor::coordinate(const MetaPos & metaPos) const
+{
+    const Node * node = metaPos.node();
+    if (!node) {
+        return metaPos.toString();
+    }
+
+    const QString anchor = metaPos.anchor();
+    return "(" + node->objectName() + (anchor.isEmpty() ? QString() : "." + anchor) + ")";
 }
 
 QStringList TikzExportVisitor::styleOptions(Style * style)

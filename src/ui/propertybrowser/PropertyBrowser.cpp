@@ -20,6 +20,7 @@
 #include "PropertyBrowser.h"
 #include "ValuePropertyManager.h"
 #include "ValueSpinBoxFactory.h"
+#include "NameEditorFactory.h"
 #include "OpacityEditorFactory.h"
 #include "OpacityPropertyManager.h"
 #include "UidPropertyManager.h"
@@ -40,6 +41,8 @@
 #include <QDebug>
 #include <QVBoxLayout>
 #include <QPointer>
+#include <QTimer>
+#include <QToolTip>
 #include <QMetaProperty>
 
 #include <QtTreePropertyBrowser>
@@ -89,6 +92,11 @@ public:
     tikz::core::Uid uid;
     QHash<QtProperty *, QString> propertyMap;
 
+    // document of the current item, used to track changes
+    QPointer<tikz::core::Document> document;
+    // true, while showing the current values
+    bool updating = false;
+
 public:
     void addProperty(QtProperty *property, const QString & name)
     {
@@ -127,11 +135,9 @@ public:
         const QString type = info.type();
         if (type == "string") {
             property = stringManager->addProperty(info.title());
-            stringManager->setValue(property, prop.toString());
         }
         else if (type == "uid") {
             property = uidManager->addProperty(info.title());
-            uidManager->setValue(property, prop.value<tikz::core::Uid>());
         }
         else if (type == "value") {
             property = valueManager->addProperty(info.title());
@@ -139,26 +145,21 @@ public:
             valueManager->setMinimum(property, tikz::Value::fromString(info.minimum().toString()));
             valueManager->setMaximum(property, tikz::Value::fromString(info.maximum().toString()));
             valueManager->setSingleStep(property, info.singleStep());
-            valueManager->setValue(property, prop.value<tikz::Value>());
         }
         else if (type == "bool") {
             property = boolManager->addProperty(info.title());
-            boolManager->setValue(property, prop.toBool());
         }
         else if (type == "color") {
             property = colorManager->addProperty(info.title());
-            colorManager->setValue(property, prop.value<QColor>());
         }
         else if (type == "opacity") {
             property = opacityManager->addProperty(info.title());
-            opacityManager->setValue(property, prop.toDouble());
         }
         else if (type == "double") {
             property = doubleManager->addProperty(info.title());
             doubleManager->setMinimum(property, info.minimum().toDouble());
             doubleManager->setMaximum(property, info.maximum().toDouble());
             doubleManager->setSingleStep(property, info.singleStep());
-            doubleManager->setValue(property, prop.toDouble());
         }
         else if (type == "enum") {
             // find out property type
@@ -181,28 +182,85 @@ public:
             }
             property = enumManager->addProperty(info.title());
             enumManager->setEnumNames(property, enumNames);
-            enumManager->setValue(property, prop.toInt());
         }
         else {
             qDebug() << "Unknown property type:" << name;
         }
         if (property) {
-            const QString modifiedFunction = info.modifiedFunction();
-            if (!modifiedFunction.isEmpty()) {
-                bool isModified = false;
-                const bool ok = QMetaObject::invokeMethod(object,
-                                                          modifiedFunction.toLatin1().data(),
-                                                          Qt::DirectConnection,
-                                                          Q_RETURN_ARG(bool, isModified)
-                );
-                if (ok) {
-                    property->setModified(isModified);
-                } else {
-                    tikz::debug("properties.json: Invalid modified getter " + modifiedFunction);
-                }
-            }
+            updateProperty(property, object, name);
             addProperty(property, name);
         }
+    }
+
+    /**
+     * Show the current value and the modified state of the property @p name of @p object.
+     */
+    void updateProperty(QtProperty * property, QObject * object, const QString & name)
+    {
+        const auto info = tikz::core::propertyManager().info(name);
+        const QVariant prop = object->property(name.toLatin1().data());
+
+        const QString type = info.type();
+        if (type == "string") {
+            stringManager->setValue(property, prop.toString());
+        } else if (type == "uid") {
+            uidManager->setValue(property, prop.value<tikz::core::Uid>());
+        } else if (type == "value") {
+            valueManager->setValue(property, prop.value<tikz::Value>());
+        } else if (type == "bool") {
+            boolManager->setValue(property, prop.toBool());
+        } else if (type == "color") {
+            colorManager->setValue(property, prop.value<QColor>());
+        } else if (type == "opacity") {
+            opacityManager->setValue(property, prop.toDouble());
+        } else if (type == "double") {
+            doubleManager->setValue(property, prop.toDouble());
+        } else if (type == "enum") {
+            enumManager->setValue(property, prop.toInt());
+        }
+
+        const QString modifiedFunction = info.modifiedFunction();
+        if (!modifiedFunction.isEmpty()) {
+            bool isModified = false;
+            const bool ok = QMetaObject::invokeMethod(object,
+                                                      modifiedFunction.toLatin1().data(),
+                                                      Qt::DirectConnection,
+                                                      Q_RETURN_ARG(bool, isModified)
+            );
+            if (ok) {
+                property->setModified(isModified);
+            } else {
+                tikz::debug("properties.json: Invalid modified getter " + modifiedFunction);
+            }
+        }
+    }
+
+    /**
+     * Show the current values of all properties, e.g. after undo and redo.
+     */
+    void updateProperties()
+    {
+        // the document or the entity may be deleted in the meantime
+        auto entity = document ? document->entity(uid) : nullptr;
+        if (! entity && document && uid == document->uid()) {
+            entity = document;
+        }
+        if (! entity) {
+            return;
+        }
+
+        auto style = styleForItem(uid);
+        if (! style) {
+            return;
+        }
+
+        // only show the values, do not change the document
+        updating = true;
+        for (auto it = propertyMap.cbegin(); it != propertyMap.cend(); ++it) {
+            const bool isEntityProperty = it.value() == "objectName" || it.value() == "uid";
+            updateProperty(it.key(), isEntityProperty ? entity : style, it.value());
+        }
+        updating = false;
     }
 
     template <typename T>
@@ -211,7 +269,7 @@ public:
         // if items are inserted, the slot valueChanged() is also called.
         // In this case, the item is not yet registered in the map. Hence,
         // we just return.
-        if (! propertyMap.contains(property)) {
+        if (updating || ! propertyMap.contains(property)) {
             return;
         }
 
@@ -220,6 +278,31 @@ public:
             const QString name = propertyMap[property];
             style->document()->addUndoItem(new tikz::core::UndoSetProperty(style->uid(), name, val));
         }
+    }
+
+    void setName(QtProperty * property, const QString & name)
+    {
+        // same as in setValue(): ignore items that are not yet registered
+        if (updating || ! propertyMap.contains(property)) {
+            return;
+        }
+
+        // the name belongs to the selected entity, not to its style
+        QString error;
+        if (! uid.document()->renameEntity(uid, name, &error)) {
+            // Delayed, since the editor is closed after this function returns, and
+            // tool tips are hidden on focus changes.
+            QTimer::singleShot(100, browser, [this, error]() {
+                QToolTip::showText(browser->mapToGlobal(QPoint(0, 0)), error, browser);
+            });
+        }
+
+        // show the current name: the old one if rejected, or without extra spaces
+        const QString currentName = uid.entity()->objectName();
+        if (name != currentName) {
+            stringManager->setValue(property, currentName);
+        }
+        property->setModified(! currentName.isEmpty());
     }
 };
 
@@ -253,7 +336,7 @@ PropertyBrowser::PropertyBrowser(QWidget *parent)
     d->browser->setFactoryForManager(d->opacityManager, new OpacityEditorFactory(this));
     d->browser->setFactoryForManager(d->doubleManager, new QtDoubleSpinBoxFactory(this));
     d->browser->setFactoryForManager(d->enumManager, new QtEnumEditorFactory(this));
-    d->browser->setFactoryForManager(d->stringManager, new QtLineEditFactory(this));
+    d->browser->setFactoryForManager(d->stringManager, new NameEditorFactory(this));
 //  d->uidManager: Uids are read-only, no editor required
 
     d->browser->setPropertiesWithoutValueMarked(true);
@@ -309,6 +392,20 @@ void PropertyBrowser::setItem(const tikz::core::Uid & uid)
 
     d->uid = uid;
 
+    // track changes of the document: this includes all entities, and still works
+    // if undo & redo delete and recreate the current entity
+    auto document = uid.isValid() ? uid.document() : nullptr;
+    if (d->document != document) {
+        if (d->document) {
+            disconnect(d->document, &tikz::core::ConfigObject::changed, this, nullptr);
+        }
+        d->document = document;
+        if (d->document) {
+            connect(d->document, &tikz::core::ConfigObject::changed,
+                    this, [this]() { d->updateProperties(); });
+        }
+    }
+
     // clear all managers and mappings
     d->valueManager->clear();
     d->boolManager->clear();
@@ -320,12 +417,24 @@ void PropertyBrowser::setItem(const tikz::core::Uid & uid)
     d->uidManager->clear();
     d->propertyMap.clear();
 
+    // name and id of the selected entity itself; the document has no name
+    if (d->uid.isValid()) {
+        if (d->uid.entityType() != tikz::EntityType::Document) {
+            d->addProperty(d->uid.entity(), "objectName");
+        }
+        d->addProperty(d->uid.entity(), "uid");
+    }
+
+    // all other properties are the ones of its style
     auto style = styleForItem(d->uid);
     if (style) {
         auto metaObj = style->metaObject();
         while (metaObj) {
             for (int i = metaObj->propertyOffset(); i < metaObj->propertyCount(); ++i) {
-                d->addProperty(style, metaObj->property(i).name());
+                const QString name = metaObj->property(i).name();
+                if (name != "objectName" && name != "uid") {
+                    d->addProperty(style, name);
+                }
             }
             metaObj = metaObj->superClass();
         }
@@ -369,7 +478,11 @@ void PropertyBrowser::enumValueChanged(QtProperty *property, int val)
 
 void PropertyBrowser::valueChanged(QtProperty *property, const QString & val)
 {
-    d->setValue(property, val);
+    if (d->propertyMap.value(property) == "objectName") {
+        d->setName(property, val);
+    } else {
+        d->setValue(property, val);
+    }
 }
 
 void PropertyBrowser::updateCurrentItem()
