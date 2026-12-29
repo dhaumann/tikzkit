@@ -275,17 +275,18 @@ QStringList TikzExportVisitor::styleOptions(Style * style)
     QStringList options;
 
     //
-    // export pen style
-    //
-    if (style->penStyleSet()) {
-        options << toString(style->penStyle());
-    }
-
-    //
     // export line width
     //
     if (style->lineWidthSet()) {
         options << lineWidthToString(style->lineWidth());
+    }
+
+    //
+    // export pen style: must follow the line width, since TikZ uses the current
+    // line width as length of the dots, e.g. for "dashdotted"
+    //
+    if (style->penStyleSet()) {
+        options << toString(style->penStyle());
     }
 
     //
