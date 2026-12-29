@@ -1,0 +1,221 @@
+# double borders: as in TikZ, edges run into the border
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    minimumWidth = 1.5cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+
+edge (-1cm, 1.2cm) -> a
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge a.east -> (1.3cm, 0cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge a.south -> (0cm, -1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge a.north east -> (1cm, 1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node b
+    pos = (3cm, 0cm)
+    shape = circle
+    minimumWidth = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+
+edge (2cm, 1.2cm) -> b
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge b.east -> (4.3cm, 0cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge b.south -> (3cm, -1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge b.north east -> (4cm, 1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node c
+    pos = (6cm, 0cm)
+    shape = ellipse
+    minimumWidth = 1.5cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+
+edge (5cm, 1.2cm) -> c
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge c.east -> (7.3cm, 0cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge c.south -> (6cm, -1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge c.north east -> (7cm, 1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node d
+    pos = (9cm, 0cm)
+    shape = diamond
+    minimumWidth = 1.8cm
+    minimumHeight = 1.4cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+
+edge (8cm, 1.2cm) -> d
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge d.east -> (10.3cm, 0cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge d.south -> (9cm, -1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge d.north east -> (10cm, 1.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+# with outer sep, the edges end outside of the double border
+
+node e
+    pos = (0cm, -3cm)
+    shape = rectangle
+    minimumWidth = 1.5cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+    outerSep = 5pt
+
+edge (-1cm, -1.8cm) -> e
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge e.east -> (1.3cm, -3cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge e.south -> (0cm, -4.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge e.north east -> (1cm, -1.8cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node f
+    pos = (3cm, -3cm)
+    shape = circle
+    minimumWidth = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+    outerSep = 5pt
+
+edge (2cm, -1.8cm) -> f
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge f.east -> (4.3cm, -3cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge f.south -> (3cm, -4.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge f.north east -> (4cm, -1.8cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node g
+    pos = (6cm, -3cm)
+    shape = ellipse
+    minimumWidth = 1.5cm
+    minimumHeight = 1.2cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+    outerSep = 5pt
+
+edge (5cm, -1.8cm) -> g
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge g.east -> (7.3cm, -3cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge g.south -> (6cm, -4.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge g.north east -> (7cm, -1.8cm)
+    lineWidth = 1pt
+    penColor = blue
+
+node h
+    pos = (9cm, -3cm)
+    shape = diamond
+    minimumWidth = 1.8cm
+    minimumHeight = 1.4cm
+    lineWidth = 1pt
+    doubleLine = true
+    innerLineWidth = 3pt
+    fillColor = red
+    outerSep = 5pt
+
+edge (8cm, -1.8cm) -> h
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+
+edge h.east -> (10.3cm, -3cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge h.south -> (9cm, -4.2cm)
+    lineWidth = 1pt
+    penColor = blue
+
+edge h.north east -> (10cm, -1.8cm)
+    lineWidth = 1pt
+    penColor = blue

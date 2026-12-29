@@ -1352,7 +1352,8 @@ bool Style::outerSepSet() const
 tikz::Value Style::outerSep() const
 {
     if (!propertySet(s_outerSep)) {
-        return 0.5 * penWidth();
+        // same as TikZ: for double lines, this is the width of one line only
+        return 0.5 * lineWidth();
     }
     return d->outerSep;
 }
