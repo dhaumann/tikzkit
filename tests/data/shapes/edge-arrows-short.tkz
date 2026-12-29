@@ -1,0 +1,544 @@
+# Edges with a length of 8pt, 4pt, 2pt and 1pt, which is partly shorter than the arrows.
+# As in TikZ, the arrow at the end keeps its direction, but the one at the start may turn around.
+
+# arrow at the end
+edge (0pt, 0pt) -> (8pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+
+edge (0pt, -15pt) -> (8pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+
+edge (0pt, -30pt) -> (8pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+
+edge (0pt, -45pt) -> (8pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+
+edge (0pt, -60pt) -> (8pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+
+edge (0pt, -75pt) -> (8pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+
+edge (0pt, -90pt) -> (8pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+
+edge (0pt, -105pt) -> (8pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+
+edge (0pt, -120pt) -> (8pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+
+edge (30pt, 0pt) -> (34pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+
+edge (30pt, -15pt) -> (34pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+
+edge (30pt, -30pt) -> (34pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+
+edge (30pt, -45pt) -> (34pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+
+edge (30pt, -60pt) -> (34pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+
+edge (30pt, -75pt) -> (34pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+
+edge (30pt, -90pt) -> (34pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+
+edge (30pt, -105pt) -> (34pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+
+edge (30pt, -120pt) -> (34pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+
+edge (60pt, 0pt) -> (62pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+
+edge (60pt, -15pt) -> (62pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+
+edge (60pt, -30pt) -> (62pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+
+edge (60pt, -45pt) -> (62pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+
+edge (60pt, -60pt) -> (62pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+
+edge (60pt, -75pt) -> (62pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+
+edge (60pt, -90pt) -> (62pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+
+edge (60pt, -105pt) -> (62pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+
+edge (60pt, -120pt) -> (62pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+
+edge (90pt, 0pt) -> (91pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+
+edge (90pt, -15pt) -> (91pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+
+edge (90pt, -30pt) -> (91pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+
+edge (90pt, -45pt) -> (91pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+
+edge (90pt, -60pt) -> (91pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+
+edge (90pt, -75pt) -> (91pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+
+edge (90pt, -90pt) -> (91pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+
+edge (90pt, -105pt) -> (91pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+
+edge (90pt, -120pt) -> (91pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+
+# arrows at both ends
+edge (120pt, 0pt) -> (128pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+    arrowTail = to
+
+edge (120pt, -15pt) -> (128pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (120pt, -30pt) -> (128pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (120pt, -45pt) -> (128pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (120pt, -60pt) -> (128pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+    arrowTail = latex
+
+edge (120pt, -75pt) -> (128pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (120pt, -90pt) -> (128pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+    arrowTail = |
+
+edge (120pt, -105pt) -> (128pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (120pt, -120pt) -> (128pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed
+
+edge (150pt, 0pt) -> (154pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+    arrowTail = to
+
+edge (150pt, -15pt) -> (154pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (150pt, -30pt) -> (154pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (150pt, -45pt) -> (154pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (150pt, -60pt) -> (154pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+    arrowTail = latex
+
+edge (150pt, -75pt) -> (154pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (150pt, -90pt) -> (154pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+    arrowTail = |
+
+edge (150pt, -105pt) -> (154pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (150pt, -120pt) -> (154pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed
+
+edge (180pt, 0pt) -> (182pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+    arrowTail = to
+
+edge (180pt, -15pt) -> (182pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (180pt, -30pt) -> (182pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (180pt, -45pt) -> (182pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (180pt, -60pt) -> (182pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+    arrowTail = latex
+
+edge (180pt, -75pt) -> (182pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (180pt, -90pt) -> (182pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+    arrowTail = |
+
+edge (180pt, -105pt) -> (182pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (180pt, -120pt) -> (182pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed
+
+edge (210pt, 0pt) -> (211pt, 0pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to
+    arrowTail = to
+
+edge (210pt, -15pt) -> (211pt, -15pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (210pt, -30pt) -> (211pt, -30pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (210pt, -45pt) -> (211pt, -45pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (210pt, -60pt) -> (211pt, -60pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex
+    arrowTail = latex
+
+edge (210pt, -75pt) -> (211pt, -75pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (210pt, -90pt) -> (211pt, -90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = |
+    arrowTail = |
+
+edge (210pt, -105pt) -> (211pt, -105pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (210pt, -120pt) -> (211pt, -120pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed

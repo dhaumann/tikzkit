@@ -1,0 +1,34 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (0pt, 0pt) -- (4.92pt, 0.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (30pt, 0pt) -- (32.87pt, 4.1pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (60pt, 0pt) -- (59.13pt, 4.92pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (90pt, 0pt) -- (85.9pt, 2.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (120pt, 0pt) -- (115.08pt, -0.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (150pt, 0pt) -- (147.13pt, -4.1pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (180pt, 0pt) -- (180.87pt, -4.92pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten >=6pt] (210pt, 0pt) -- (214.1pt, -2.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (0pt, -30pt) -- (4.92pt, -29.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (30pt, -30pt) -- (32.87pt, -25.9pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (60pt, -30pt) -- (59.13pt, -25.08pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (90pt, -30pt) -- (85.9pt, -27.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (120pt, -30pt) -- (115.08pt, -30.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (150pt, -30pt) -- (147.13pt, -34.1pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (180pt, -30pt) -- (180.87pt, -34.92pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=6pt] (210pt, -30pt) -- (214.1pt, -32.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (0pt, -60pt) -- (4.92pt, -59.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (30pt, -60pt) -- (32.87pt, -55.9pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (60pt, -60pt) -- (59.13pt, -55.08pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (90pt, -60pt) -- (85.9pt, -57.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (120pt, -60pt) -- (115.08pt, -60.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (150pt, -60pt) -- (147.13pt, -64.1pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (180pt, -60pt) -- (180.87pt, -64.92pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, stealth-latex, shorten <=3pt, shorten >=6pt] (210pt, -60pt) -- (214.1pt, -62.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (0pt, -90pt) -- (4.92pt, -89.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (30pt, -90pt) -- (32.87pt, -85.9pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (60pt, -90pt) -- (59.13pt, -85.08pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (90pt, -90pt) -- (85.9pt, -87.13pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (120pt, -90pt) -- (115.08pt, -90.87pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (150pt, -90pt) -- (147.13pt, -94.1pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (180pt, -90pt) -- (180.87pt, -94.92pt);
+\draw[line width=1pt, opacity=0.5, draw=blue, shorten <=3pt, shorten >=9pt] (210pt, -90pt) -- (214.1pt, -92.87pt);
+\end{tikzpicture}

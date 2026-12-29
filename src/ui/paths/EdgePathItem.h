@@ -230,6 +230,10 @@ class EdgePathItem :  public PathItem
         QPointF m_startAnchor;
         QPointF m_endAnchor;
 
+        // directions of the arrow tail and arrow head in degree
+        qreal m_tailAngle = 0.0;
+        qreal m_headAngle = 0.0;
+
         // cached edge paths
         QPainterPath m_edgePath;
         QPainterPath m_hoverPath;

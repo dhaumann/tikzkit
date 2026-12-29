@@ -1,0 +1,293 @@
+# edges with a length of 5pt in different directions, that are shortened by more than their length
+
+# shorten the end by more than the length
+edge (0pt, 0pt) -> (4.92pt, 0.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (30pt, 0pt) -> (32.87pt, 4.10pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (60pt, 0pt) -> (59.13pt, 4.92pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (90pt, 0pt) -> (85.90pt, 2.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (120pt, 0pt) -> (115.08pt, -0.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (150pt, 0pt) -> (147.13pt, -4.10pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (180pt, 0pt) -> (180.87pt, -4.92pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (210pt, 0pt) -> (214.10pt, -2.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+# shorten the start by more than the length
+edge (0pt, -30pt) -> (4.92pt, -29.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (30pt, -30pt) -> (32.87pt, -25.90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (60pt, -30pt) -> (59.13pt, -25.08pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (90pt, -30pt) -> (85.90pt, -27.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (120pt, -30pt) -> (115.08pt, -30.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (150pt, -30pt) -> (147.13pt, -34.10pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (180pt, -30pt) -> (180.87pt, -34.92pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (210pt, -30pt) -> (214.10pt, -32.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+# shorten both
+edge (0pt, -60pt) -> (4.92pt, -59.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (30pt, -60pt) -> (32.87pt, -55.90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (60pt, -60pt) -> (59.13pt, -55.08pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (90pt, -60pt) -> (85.90pt, -57.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (120pt, -60pt) -> (115.08pt, -60.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (150pt, -60pt) -> (147.13pt, -64.10pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (180pt, -60pt) -> (180.87pt, -64.92pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+edge (210pt, -60pt) -> (214.10pt, -62.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 6pt
+    arrowTail = stealth
+    arrowHead = latex
+
+# no arrows
+edge (0pt, -90pt) -> (4.92pt, -89.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (30pt, -90pt) -> (32.87pt, -85.90pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (60pt, -90pt) -> (59.13pt, -85.08pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (90pt, -90pt) -> (85.90pt, -87.13pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (120pt, -90pt) -> (115.08pt, -90.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (150pt, -90pt) -> (147.13pt, -94.10pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (180pt, -90pt) -> (180.87pt, -94.92pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt
+
+edge (210pt, -90pt) -> (214.10pt, -92.87pt)
+    lineWidth = 1pt
+    penColor = blue
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    shortenStart = 3pt
+    shortenEnd = 9pt

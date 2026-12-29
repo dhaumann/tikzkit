@@ -30,6 +30,7 @@
 #include <QPainter>
 #include <QDebug>
 #include <QPainterPathStroker>
+#include <QtMath>
 
 #include <cmath>
 
@@ -245,12 +246,12 @@ void EdgePathItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *opti
     painter->setPen(pen);
     painter->save();
         painter->translate(m_startAnchor.x(), m_startAnchor.y());
-        painter->rotate(180 - m_edgePath.angleAtPercent(0.0));
+        painter->rotate(m_tailAngle);
         m_arrowTail->draw(painter);
     painter->restore();
     painter->save();
         painter->translate(m_endAnchor.x(), m_endAnchor.y());
-        painter->rotate(-m_edgePath.angleAtPercent(1.0));
+        painter->rotate(m_headAngle);
         m_arrowHead->draw(painter);
     painter->restore();
 
@@ -329,9 +330,18 @@ void EdgePathItem::updateCache()
     const qreal startRad = startAngle();
     const qreal endRad = endAngle();
 
-    // final line
-    m_startAnchor = startPos() + shortenStart * QPointF(std::cos(startRad), std::sin(startRad));
+    // Final line, in the same order as in pgf: first shorten the end, then shorten
+    // the start towards the already shortened end. For very short edges, this end
+    // may be located behind the start, which turns the arrow tail around.
     m_endAnchor = endPos() + shortenEnd * QPointF(std::cos(endRad), std::sin(endRad));
+
+    const QPointF diff = m_endAnchor - startPos();
+    const qreal tailRad = diff.isNull() ? startRad : std::atan2(diff.y(), diff.x());
+    m_startAnchor = startPos() + shortenStart * QPointF(std::cos(tailRad), std::sin(tailRad));
+
+    // do not use the direction of the final line, since it may point backwards
+    m_tailAngle = qRadiansToDegrees(tailRad) + 180.0;
+    m_headAngle = qRadiansToDegrees(startRad);
 
     // create line: first vertical, then horizontal
     m_edgePath.moveTo(m_startAnchor);
@@ -342,12 +352,12 @@ void EdgePathItem::updateCache()
     //
     QTransform tailTrans;
     tailTrans.translate(m_startAnchor.x(), m_startAnchor.y());
-    tailTrans.rotate(180 - m_edgePath.angleAtPercent(0.0));
+    tailTrans.rotate(m_tailAngle);
     m_tailPath = tailTrans.map(m_arrowTail->path());
 
     QTransform headTrans;
     headTrans.translate(m_endAnchor.x(), m_endAnchor.y());
-    headTrans.rotate(-m_edgePath.angleAtPercent(1.0));
+    headTrans.rotate(m_headAngle);
     m_headPath = headTrans.map(m_arrowHead->path());
 
     //
