@@ -1,0 +1,25 @@
+# the rotation of the document applies to all nodes, but not to their positions
+
+document
+    rotation = 30
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    text = abc
+
+node b
+    pos = (2cm, 0cm)
+    shape = rectangle
+    text = abc
+    rotation = -10
+
+node c
+    pos = (4cm, 0cm)
+    shape = rectangle
+    text = abc
+    rotation = 0
+
+edge a -> b
+
+edge b -> c.north west

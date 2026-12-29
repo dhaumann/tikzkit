@@ -95,9 +95,20 @@ class TikzExportVisitor : public Visitor
          */
         QString coordinate(const MetaPos & metaPos) const;
 
+        /**
+         * Options for the document, nodes, and edges.
+         */
         QStringList styleOptions(Style * style);
-        QStringList edgeStyleOptions(Style * style);
-        QStringList nodeStyleOptions(Style * style);
+
+        /**
+         * Options for edges, or the defaults for all edges in the document.
+         */
+        QStringList edgeOptions(Style * style);
+
+        /**
+         * Options for nodes, or the defaults for all nodes in the document.
+         */
+        QStringList nodeOptions(Style * style);
 
     //
     // private data

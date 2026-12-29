@@ -1,0 +1,6 @@
+\begin{tikzpicture}[line width=4pt, opacity=0.5, align=center]
+\node[fill=red, circle, minimum width=1cm,draw] (a) at (0pt, 0pt) {};
+\node[fill opacity=1, fill=red, circle, minimum width=1cm,draw] (b) at (2cm, 0cm) {};
+\draw (-0.5cm, 0cm) -- (1cm, 0cm);
+\draw[draw opacity=1] (0cm, 1cm) -- (2cm, 1cm);
+\end{tikzpicture}

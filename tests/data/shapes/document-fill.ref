@@ -1,0 +1,6 @@
+\begin{tikzpicture}[very thick, align=center, every node/.style={fill=red}]
+\node[circle, minimum width=1cm,draw] (a) at (0pt, 0pt) {};
+\node[fill=blue, rectangle, minimum width=1cm,draw] (b) at (1.5cm, 0cm) {};
+\node[fill=none, diamond, minimum size=1cm,draw] (c) at (3cm, 0cm) {};
+\draw[-stealth] (a) -- (b);
+\end{tikzpicture}

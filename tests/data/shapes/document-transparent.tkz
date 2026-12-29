@@ -1,0 +1,20 @@
+# transparent lines in the document: only nodes and edges with their own color have lines
+
+document
+    penColor = transparent
+
+node a
+    shape = circle
+    minimumWidth = 1cm
+    fillColor = red
+
+node b
+    pos = (2cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    penColor = blue
+
+edge a -> b
+
+edge (0cm, 1cm) -> (2cm, 1cm)
+    penColor = blue

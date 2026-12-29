@@ -1,0 +1,22 @@
+# The document only sets the color and distance, but no double lines. The color is
+# used by nodes and edges with double lines, the distance is not.
+
+document
+    innerLineWidth = 3pt
+    innerLineColor = red
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+
+node b
+    pos = (2cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    doubleLine = true
+
+edge (0cm, 1cm) -> (1cm, 1cm)
+
+edge (1.5cm, 1cm) -> (2.5cm, 1cm)
+    doubleLine = true

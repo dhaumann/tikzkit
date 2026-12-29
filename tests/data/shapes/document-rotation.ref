@@ -1,0 +1,7 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle, rotate=30,draw] (a) at (0pt, 0pt) {abc};
+\node[rectangle, rotate=-10,draw] (b) at (2cm, 0cm) {abc};
+\node[rectangle, rotate=0,draw] (c) at (4cm, 0cm) {abc};
+\draw (a) -- (b);
+\draw (b) -- (c.north west);
+\end{tikzpicture}

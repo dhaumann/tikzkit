@@ -1,0 +1,8 @@
+\begin{tikzpicture}[very thick, double=red, double distance=2pt, align=center, every path/.style={double}, every node/.style={double}]
+\node[circle, minimum width=1cm,draw] (a) at (0pt, 0pt) {};
+\node[double=none, rectangle, minimum size=1cm,draw] (b) at (2cm, 0cm) {};
+\node[double, double distance=4pt, rectangle, minimum size=1cm,draw] (c) at (4cm, 0cm) {};
+\draw (-1cm, 1cm) -- (1cm, 1cm);
+\draw[double=none] (1.5cm, 1cm) -- (2.5cm, 1cm);
+\draw[double=blue] (3cm, 1cm) -- (5cm, 1cm);
+\end{tikzpicture}

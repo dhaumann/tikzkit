@@ -1,0 +1,26 @@
+# the fill color of the document applies to all nodes, unless they have their own
+
+document
+    fillColor = red
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+
+node b
+    pos = (1.5cm, 0cm)
+    shape = rectangle
+    minimumWidth = 1cm
+    fillColor = blue
+
+# no fill color
+node c
+    pos = (3cm, 0cm)
+    shape = diamond
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+    fillColor = transparent
+
+edge a -> b
+    arrowHead = stealth

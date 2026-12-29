@@ -1,0 +1,21 @@
+# arrows and shortened ends of the document apply to all edges, unless they have their own
+
+document
+    arrowTail = to
+    arrowHead = stealth
+    shortenStart = 4pt
+    shortenEnd = 8pt
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+
+edge a -> (3cm, 0cm)
+
+edge (0cm, 1cm) -> (3cm, 1cm)
+    arrowHead = latex
+
+edge (0cm, 1.5cm) -> (3cm, 1.5cm)
+    arrowTail = |
+    shortenEnd = 0pt

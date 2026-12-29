@@ -1,0 +1,6 @@
+\begin{tikzpicture}[very thick, draw=none, align=center]
+\node[draw=none, fill=red, circle, minimum width=1cm] (a) at (0pt, 0pt) {};
+\node[draw=blue, circle, minimum width=1cm,draw] (b) at (2cm, 0cm) {};
+\draw[draw=none] (a) -- (b);
+\draw[draw=blue] (0cm, 1cm) -- (2cm, 1cm);
+\end{tikzpicture}

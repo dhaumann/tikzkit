@@ -1,0 +1,24 @@
+# the opacity of the document applies to nodes and edges, unless they have their own
+
+document
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    lineWidth = 4pt
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    fillColor = red
+
+node b
+    pos = (2cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    fillColor = red
+    fillOpacity = 1
+
+edge (-0.5cm, 0cm) -> (1cm, 0cm)
+
+edge (0cm, 1cm) -> (2cm, 1cm)
+    penOpacity = 1

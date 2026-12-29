@@ -1,0 +1,13 @@
+# the length of the dots depends on the line width of the edge
+
+document
+    penStyle = dashdotted
+
+edge (0cm, 0cm) -> (3cm, 0cm)
+
+edge (0cm, 0.5cm) -> (3cm, 0.5cm)
+    lineWidth = 3pt
+
+edge (0cm, 1cm) -> (3cm, 1cm)
+    lineWidth = 3pt
+    penStyle = dotted

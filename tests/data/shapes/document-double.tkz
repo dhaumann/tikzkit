@@ -1,0 +1,33 @@
+# double lines of the document apply to nodes and edges, unless they have their own
+
+document
+    doubleLine = true
+    innerLineWidth = 2pt
+    innerLineColor = red
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+
+node b
+    pos = (2cm, 0cm)
+    shape = rectangle
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+    doubleLine = false
+
+node c
+    pos = (4cm, 0cm)
+    shape = rectangle
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+    innerLineWidth = 4pt
+
+edge (-1cm, 1cm) -> (1cm, 1cm)
+
+edge (1.5cm, 1cm) -> (2.5cm, 1cm)
+    doubleLine = false
+
+edge (3cm, 1cm) -> (5cm, 1cm)
+    innerLineColor = blue

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[very thick, align=center, diamond, inner sep=1pt, minimum width=1.5cm, minimum height=1cm]
+\node[,draw] (a) at (0pt, 0pt) {};
+\node[ellipse,draw] (b) at (2cm, 0cm) {};
+\node[minimum width=1cm,draw] (c) at (4cm, 0cm) {};
+\node[inner sep=5pt,draw] (d) at (6cm, 0cm) {long text};
+\draw (a) -- (b);
+\draw (b) -- (c.north west);
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+# shape and size of the document apply to all nodes, unless they have their own
+
+document
+    shape = diamond
+    minimumWidth = 1.5cm
+    minimumHeight = 1cm
+    innerSep = 1pt
+
+node a
+    pos = (0cm, 0cm)
+
+node b
+    pos = (2cm, 0cm)
+    shape = ellipse
+
+node c
+    pos = (4cm, 0cm)
+    minimumWidth = 1cm
+
+node d
+    pos = (6cm, 0cm)
+    text = long text
+    innerSep = 5pt
+
+edge a -> b
+
+edge b -> c.north west

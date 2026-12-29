@@ -103,6 +103,19 @@ static QString colorToString(const QColor & color)
     return QString("{rgb,255:red,%1; green,%2; blue,%3}").arg(color.red()).arg(color.green()).arg(color.blue());
 }
 
+static bool isTransparent(const QColor & color)
+{
+    return color.alpha() == 0;
+}
+
+/**
+ * Returns true, if @p style is the style of the document.
+ */
+static bool isDocumentStyle(Style * style)
+{
+    return !style->parentStyle().isValid();
+}
+
 static QString lineWidthToString(const tikz::Value & lw)
 {
     if (lw == Value::ultraThin()) {
@@ -143,17 +156,36 @@ void TikzExportVisitor::visit(Document * doc)
     //
     // export the global options for the tikzpicture
     //
-    QStringList options = styleOptions(doc->style());
-    // always export the alignment: TikZ ignores line breaks in nodes by default
-    options << "align=" + toString(doc->style()->textAlign());
+    Style * style = doc->style();
+    QStringList options = styleOptions(style) + edgeOptions(style) + nodeOptions(style);
+
+    //
+    // TikZ does not apply 'fill' and 'double' of the tikzpicture to nodes and
+    // paths. Therefore, add them to each node and path.
+    //
+    QStringList everyNode;
+    if (!isTransparent(style->fillColor())) {
+        everyNode << "fill=" + colorToString(style->fillColor());
+    }
+    if (style->doubleLine()) {
+        everyNode << "double";
+        options << "every path/.style={double}";
+    }
+    if (!everyNode.isEmpty()) {
+        options << "every node/.style={" + everyNode.join(", ") + "}";
+    }
+
     m_tikzExport.setDocumentOptions(options.join(", "));
 }
 
 void TikzExportVisitor::visit(Node * node)
 {
-    QString options = nodeStyleOptions(node->style()).join(", ");
+    QString options = (styleOptions(node->style()) + nodeOptions(node->style())).join(", ");
+    if (!isTransparent(node->style()->penColor())) {
+        options += ",draw";
+    }
 
-    QString cmd = QString("\\node[%1,draw] (%2) at %3 {%4};")
+    QString cmd = QString("\\node[%1] (%2) at %3 {%4};")
         .arg(options)
         .arg(node->objectName())
         .arg(node->pos().toString())
@@ -169,7 +201,7 @@ void TikzExportVisitor::visit(Node * node)
 
 void TikzExportVisitor::visit(Path * path)
 {
-    QString options = edgeStyleOptions(path->style()).join(", ");
+    QString options = (styleOptions(path->style()) + edgeOptions(path->style())).join(", ");
     if (!options.isEmpty()) {
         options = "[" + options + "]";
     }
@@ -284,21 +316,29 @@ QStringList TikzExportVisitor::styleOptions(Style * style)
 
     //
     // export pen style: must follow the line width, since TikZ uses the current
-    // line width as length of the dots, e.g. for "dashdotted"
+    // line width as length of the dots, e.g. for "dashdotted". For the same reason,
+    // repeat the pen style of the document, if only the line width is different.
     //
-    if (style->penStyleSet()) {
+    if (style->penStyleSet() || (style->lineWidthSet() && style->penStyle() != PenStyle::SolidLine)) {
         options << toString(style->penStyle());
     }
 
     //
     // export double lines
     //
-    if (style->doubleLineSet()) {
-        options << "double" + (style->innerLineColorSet()
-            ? QString("=" + colorToString(style->innerLineColor()))
-            : QString());
+    // The distance of the document is only used, if the document has double lines,
+    // see Style::innerLineWidth().
+    const bool isDocument = isDocumentStyle(style);
+    const bool colorSet = style->innerLineColorSet();
+    const bool distanceSet = style->innerLineWidthSet() && style->doubleLine();
+    if (style->doubleLineSet() && !style->doubleLine() && !isDocument) {
+        options << "double=none";
+    } else if (isDocument ? (colorSet || distanceSet)
+                          : style->doubleLine() && (style->doubleLineSet() || colorSet || distanceSet)) {
+        // for the document, this only sets the default color and distance
+        options << "double" + (colorSet ? "=" + colorToString(style->innerLineColor()) : QString());
 
-        if (style->innerLineWidthSet()) {
+        if (distanceSet) {
             options << "double distance=" + style->innerLineWidth().toString();
         }
     }
@@ -322,35 +362,28 @@ QStringList TikzExportVisitor::styleOptions(Style * style)
     //
     // export draw & fill colors
     //
-    if (style->penColorSet()) {
+    if (isTransparent(style->penColor())) {
+        options << "draw=none";
+    } else if (style->penColorSet()) {
         options << "draw=" + colorToString(style->penColor());
     }
-    if (style->fillColorSet()) {
-        options << "fill=" + colorToString(style->fillColor());
+    if (style->fillColorSet() && !isDocumentStyle(style)) {
+        options << "fill=" + (isTransparent(style->fillColor()) ? QString("none")
+                                                                : colorToString(style->fillColor()));
     }
 
     return options;
 }
 
-QStringList TikzExportVisitor::edgeStyleOptions(Style * style)
+QStringList TikzExportVisitor::edgeOptions(Style * style)
 {
-    QStringList options = styleOptions(style);
+    QStringList options;
 
     //
-    // export arrow tail
+    // export arrows: TikZ always sets both, so one of them may be inherited
     //
-    QString arrowTail;
-    if (style->arrowTailSet()) {
-        arrowTail = toString(style->arrowTail());
-    }
-
-    QString arrowHead;
-    if (style->arrowHeadSet()) {
-        arrowHead = toString(style->arrowHead());
-    }
-
     if (style->arrowTailSet() || style->arrowHeadSet()) {
-        options << arrowTail + "-" + arrowHead;
+        options << toString(style->arrowTail()) + "-" + toString(style->arrowHead());
     }
 
     //
@@ -425,14 +458,15 @@ QStringList TikzExportVisitor::edgeStyleOptions(Style * style)
     return options;
 }
 
-QStringList TikzExportVisitor::nodeStyleOptions(Style * style)
+QStringList TikzExportVisitor::nodeOptions(Style * style)
 {
-    QStringList options = styleOptions(style);
+    QStringList options;
 
     //
-    // export align
+    // export align: always set it for the document, since TikZ ignores line
+    // breaks in nodes by default
     //
-    if (style->textAlignSet()) {
+    if (style->textAlignSet() || isDocumentStyle(style)) {
         options << "align=" + toString(style->textAlign());
     }
 
@@ -450,7 +484,8 @@ QStringList TikzExportVisitor::nodeStyleOptions(Style * style)
         options << "inner sep=" + style->innerSep().toString();
     }
 
-    if (style->outerSepSet()) {
+    // nodes do not inherit the outer sep of the document
+    if (style->outerSepSet() && !isDocumentStyle(style)) {
         options << "outer sep=" + style->outerSep().toString();
     }
 
@@ -471,9 +506,10 @@ QStringList TikzExportVisitor::nodeStyleOptions(Style * style)
     }
 
     //
-    // export rotation
+    // export rotation: in the options of the tikzpicture, this would rotate the
+    // entire picture. Therefore, also export the rotation set in the document.
     //
-    if (style->rotationSet()) {
+    if (!isDocumentStyle(style) && (style->rotationSet() || style->rotation() != 0.0)) {
         options << QString("rotate=%1").arg(style->rotation());
     }
 

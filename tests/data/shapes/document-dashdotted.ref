@@ -1,0 +1,5 @@
+\begin{tikzpicture}[very thick, dashdotted, align=center]
+\draw (0pt, 0pt) -- (3cm, 0cm);
+\draw[line width=3pt, dashdotted] (0cm, 0.5cm) -- (3cm, 0.5cm);
+\draw[line width=3pt, dotted] (0cm, 1cm) -- (3cm, 1cm);
+\end{tikzpicture}
