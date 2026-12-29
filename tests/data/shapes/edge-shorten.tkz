@@ -1,0 +1,28 @@
+# shortened edges, also with arrows and between nodes
+
+edge (0cm, 0cm) -> (3cm, 0cm)
+    shortenStart = 5pt
+    shortenEnd = 10pt
+
+edge (0cm, 1cm) -> (3cm, 2cm)
+    shortenStart = 5pt
+    shortenEnd = 10pt
+    arrowHead = stealth
+    arrowTail = to
+
+node a
+    pos = (0cm, 3cm)
+    shape = circle
+
+node b
+    pos = (3cm, 3cm)
+    shape = circle
+
+edge a -> b
+    shortenStart = 5pt
+    shortenEnd = 10pt
+    arrowHead = latex
+
+# negative values extend the edge
+edge (0cm, -1cm) -> (3cm, -1cm)
+    shortenEnd = -5pt

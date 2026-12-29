@@ -1,0 +1,5 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle,draw] (a) at (0pt, 0pt) {Hello gy};
+\node[rectangle, rotate=30,draw] (b) at (3cm, 0cm) {Hello gy};
+\node[rectangle,draw] (c) at (6cm, 0cm) {x};
+\end{tikzpicture}

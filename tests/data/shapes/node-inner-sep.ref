@@ -1,0 +1,6 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle, inner sep=8pt,draw] (a) at (0pt, 0pt) {};
+\node[circle, inner sep=8pt,draw] (b) at (2.5cm, 0cm) {};
+\node[ellipse, inner sep=8pt,draw] (c) at (5cm, 0cm) {};
+\node[diamond, inner sep=8pt,draw] (d) at (7.5cm, 0cm) {};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+# overlapping nodes with transparent fill color
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    fillOpacity = 0.5
+    lineWidth = 4pt
+    fillColor = red
+
+node b
+    pos = (0.5cm, 0cm)
+    shape = rectangle
+    minimumWidth = 1cm
+    fillOpacity = 0.5
+    fillColor = blue

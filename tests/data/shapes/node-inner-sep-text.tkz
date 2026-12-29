@@ -1,0 +1,25 @@
+# inner separation around text
+
+node a
+    pos = (0.0cm, 0cm)
+    shape = rectangle
+    innerSep = 1pt
+    text = abc
+
+node b
+    pos = (2.5cm, 0cm)
+    shape = circle
+    innerSep = 1pt
+    text = abc
+
+node c
+    pos = (5.0cm, 0cm)
+    shape = ellipse
+    innerSep = 1pt
+    text = abc
+
+node d
+    pos = (7.5cm, 0cm)
+    shape = diamond
+    innerSep = 1pt
+    text = abc

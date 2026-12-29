@@ -1,0 +1,4 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle, minimum width=2cm, minimum height=1cm,draw] (a) at (0pt, 0pt) {abc};
+\node[rectangle, minimum width=1cm,draw] (b) at (3cm, 0cm) {longer than minimum};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+# same opacity for border and fill color
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+    penOpacity = 0.5
+    fillOpacity = 0.5
+    lineWidth = 4pt
+    fillColor = red

@@ -1,0 +1,10 @@
+# text with several lines, centered by default
+
+node a
+    shape = rectangle
+    text = a long line\\short
+
+node b
+    pos = (3cm, 0cm)
+    shape = ellipse
+    text = one\\two\\three

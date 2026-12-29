@@ -1,0 +1,8 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[circle,draw] (a) at (0cm, 3cm) {};
+\node[circle,draw] (b) at (3cm, 3cm) {};
+\draw[shorten <=5pt, shorten >=10pt] (0pt, 0pt) -- (3cm, 0cm);
+\draw[to-stealth, shorten <=5pt, shorten >=10pt] (0cm, 1cm) -- (3cm, 2cm);
+\draw[-latex, shorten <=5pt, shorten >=10pt] (a) -- (b);
+\draw[shorten >=-5pt] (0cm, -1cm) -- (3cm, -1cm);
+\end{tikzpicture}

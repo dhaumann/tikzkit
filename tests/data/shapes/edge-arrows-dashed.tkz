@@ -1,0 +1,55 @@
+# all arrows on dashed edges, the arrows themselves are not dashed
+
+edge (0cm, 0.0cm) -> (3cm, 0.0cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = to
+    arrowTail = to
+
+edge (0cm, -0.5cm) -> (3cm, -0.5cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (0cm, -1.0cm) -> (3cm, -1.0cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (0cm, -1.5cm) -> (3cm, -1.5cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (0cm, -2.0cm) -> (3cm, -2.0cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = latex
+    arrowTail = latex
+
+edge (0cm, -2.5cm) -> (3cm, -2.5cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (0cm, -3.0cm) -> (3cm, -3.0cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = |
+    arrowTail = |
+
+edge (0cm, -3.5cm) -> (3cm, -3.5cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (0cm, -4.0cm) -> (3cm, -4.0cm)
+    lineWidth = 1pt
+    penStyle = dashed
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed

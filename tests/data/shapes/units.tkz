@@ -1,0 +1,14 @@
+# lengths and positions in pt, mm, cm, and in
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    minimumWidth = 10mm
+    minimumHeight = 0.5in
+    lineWidth = 1mm
+
+edge (10mm, 0mm) -> (1in, 0.5in)
+    lineWidth = 0.5mm
+
+edge (30pt, -10pt) -> (2cm, -5mm)
+    lineWidth = 1pt

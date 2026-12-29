@@ -1,0 +1,11 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[line width=4pt, to-to] (0pt, 0pt) -- (4cm, 0cm);
+\draw[line width=4pt, to reversed-to reversed] (0cm, -0.9cm) -- (4cm, -0.9cm);
+\draw[line width=4pt, stealth-stealth] (0cm, -1.8cm) -- (4cm, -1.8cm);
+\draw[line width=4pt, stealth reversed-stealth reversed] (0cm, -2.7cm) -- (4cm, -2.7cm);
+\draw[line width=4pt, latex-latex] (0cm, -3.6cm) -- (4cm, -3.6cm);
+\draw[line width=4pt, latex reversed-latex reversed] (0cm, -4.5cm) -- (4cm, -4.5cm);
+\draw[line width=4pt, |-|] (0cm, -5.4cm) -- (4cm, -5.4cm);
+\draw[line width=4pt, stealth'-stealth'] (0cm, -6.3cm) -- (4cm, -6.3cm);
+\draw[line width=4pt, stealth' reversed-stealth' reversed] (0cm, -7.2cm) -- (4cm, -7.2cm);
+\end{tikzpicture}

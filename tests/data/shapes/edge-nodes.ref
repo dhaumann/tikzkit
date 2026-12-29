@@ -1,0 +1,13 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[circle, minimum width=1cm,draw] (a) at (0pt, 0pt) {};
+\node[rectangle, minimum size=1cm, rotate=20,draw] (b) at (3cm, 1cm) {};
+\node[diamond, minimum size=1cm,draw] (c) at (1cm, 2.5cm) {};
+\node[ellipse, minimum width=1.5cm, minimum height=0.8cm,draw] (d) at (4cm, -1cm) {};
+\draw[-stealth] (a) -- (b);
+\draw[-stealth] (b) -- (c);
+\draw[-stealth] (c) -- (a);
+\draw[-stealth] (a) -- (d);
+\draw[-stealth] (b) -- (d);
+\draw[-stealth] (c.center) -- (d.north west);
+\draw[-stealth] (a.south east) -- (b.south west);
+\end{tikzpicture}

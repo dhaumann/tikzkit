@@ -1,0 +1,46 @@
+# all arrows with a thick line
+
+edge (0cm, 0.0cm) -> (4cm, 0.0cm)
+    lineWidth = 4pt
+    arrowHead = to
+    arrowTail = to
+
+edge (0cm, -0.9cm) -> (4cm, -0.9cm)
+    lineWidth = 4pt
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (0cm, -1.8cm) -> (4cm, -1.8cm)
+    lineWidth = 4pt
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (0cm, -2.7cm) -> (4cm, -2.7cm)
+    lineWidth = 4pt
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (0cm, -3.6cm) -> (4cm, -3.6cm)
+    lineWidth = 4pt
+    arrowHead = latex
+    arrowTail = latex
+
+edge (0cm, -4.5cm) -> (4cm, -4.5cm)
+    lineWidth = 4pt
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (0cm, -5.4cm) -> (4cm, -5.4cm)
+    lineWidth = 4pt
+    arrowHead = |
+    arrowTail = |
+
+edge (0cm, -6.3cm) -> (4cm, -6.3cm)
+    lineWidth = 4pt
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (0cm, -7.2cm) -> (4cm, -7.2cm)
+    lineWidth = 4pt
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed

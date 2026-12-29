@@ -60,6 +60,9 @@ static constexpr char s_outerSep[] = "outerSep";
 static constexpr char s_minimumHeight[] = "minimumHeight";
 static constexpr char s_minimumWidth[] = "minimumWidth";
 
+// TikZ uses 0.3333em. This is the value for the font size \small, see TexGenerator.
+static constexpr tikz::Value s_defaultInnerSep = 3.08298_pt;
+
 /**
  * Private data and helper functions of class Style.
  */
@@ -121,7 +124,7 @@ public:
     // Node styles
     TextAlignment textAlign = tikz::TextAlignment::NoAlign;
     Shape shape = tikz::Shape::ShapeRectangle;
-    tikz::Value innerSep = 3.0_pt; //FIXME: 0.3333em
+    tikz::Value innerSep = s_defaultInnerSep;
     tikz::Value outerSep = 0.5_pt; // 0.5 \pgflinewidth
     tikz::Value minimumHeight = 0.0_cm;
     tikz::Value minimumWidth = 0.0_cm;
@@ -1359,7 +1362,7 @@ void Style::unsetInnerSep()
     if (propertySet(s_innerSep)) {
         ConfigTransaction transaction(this);
         removeProperty(s_innerSep);
-        d->innerSep = 3.0_pt; //FIXME: 0.3333em
+        d->innerSep = s_defaultInnerSep;
     }
 }
 

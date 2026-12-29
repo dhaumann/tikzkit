@@ -789,7 +789,7 @@ private:
     public:
         /**
          * Get the 'inner sep'.
-         * Default: 0.3333ex
+         * Default: 3.08298pt, i.e. 0.3333em for the font size "small"
          */
         Q_INVOKABLE tikz::Value innerSep() const;
 

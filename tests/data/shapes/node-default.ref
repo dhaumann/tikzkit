@@ -1,0 +1,7 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[,draw] (a) at (0pt, 0pt) {};
+\node[circle,draw] (b) at (1cm, 0cm) {};
+\node[ellipse,draw] (c) at (2cm, 0cm) {};
+\node[diamond,draw] (d) at (3cm, 0cm) {};
+\draw (a) -- (b);
+\end{tikzpicture}

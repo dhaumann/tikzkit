@@ -1,0 +1,5 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=1mm, rectangle, minimum width=10mm, minimum height=0.5in,draw] (a) at (0pt, 0pt) {};
+\draw[line width=0.5mm] (10mm, 0mm) -- (1in, 0.5in);
+\draw[line width=1pt] (30pt, -10pt) -- (2cm, -5mm);
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+# nodes without text and size, the first one also without shape property
+
+node a
+    pos = (0cm, 0cm)
+
+node b
+    pos = (1cm, 0cm)
+    shape = circle
+
+node c
+    pos = (2cm, 0cm)
+    shape = ellipse
+
+node d
+    pos = (3cm, 0cm)
+    shape = diamond
+
+edge a -> b

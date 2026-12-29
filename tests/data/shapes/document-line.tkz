@@ -1,0 +1,18 @@
+# line properties of the document apply to nodes and edges, unless they have their own
+
+document
+    lineWidth = 2pt
+    penColor = red
+    penStyle = dashed
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1cm
+
+edge a -> (3cm, 0cm)
+
+edge (0cm, 1cm) -> (3cm, 1cm)
+    lineWidth = 1pt
+    penColor = blue
+    penStyle = solid

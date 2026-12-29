@@ -1,0 +1,53 @@
+# distance between edges and nodes
+
+node a
+    pos = (0.0cm, 0cm)
+    shape = rectangle
+    outerSep = 5pt
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+
+node b
+    pos = (2.5cm, 0cm)
+    shape = circle
+    outerSep = 5pt
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+
+node c
+    pos = (5.0cm, 0cm)
+    shape = ellipse
+    outerSep = 5pt
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+
+node d
+    pos = (7.5cm, 0cm)
+    shape = diamond
+    outerSep = 5pt
+    minimumWidth = 1cm
+    minimumHeight = 1cm
+
+edge (-1.0cm, 1cm) -> a
+    arrowHead = stealth
+
+edge (1.5cm, 1cm) -> b
+    arrowHead = stealth
+
+edge (4.0cm, 1cm) -> c
+    arrowHead = stealth
+
+edge (6.5cm, 1cm) -> d
+    arrowHead = stealth
+
+edge (0.0cm, -1cm) -> a.south
+    arrowHead = stealth
+
+edge (2.5cm, -1cm) -> b.south
+    arrowHead = stealth
+
+edge (5.0cm, -1cm) -> c.south
+    arrowHead = stealth
+
+edge (7.5cm, -1cm) -> d.south
+    arrowHead = stealth

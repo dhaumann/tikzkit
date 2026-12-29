@@ -1,0 +1,14 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle, outer sep=5pt, minimum size=1cm,draw] (a) at (0pt, 0pt) {};
+\node[circle, outer sep=5pt, minimum size=1cm,draw] (b) at (2.5cm, 0cm) {};
+\node[ellipse, outer sep=5pt, minimum size=1cm,draw] (c) at (5cm, 0cm) {};
+\node[diamond, outer sep=5pt, minimum size=1cm,draw] (d) at (7.5cm, 0cm) {};
+\draw[-stealth] (-1cm, 1cm) -- (a);
+\draw[-stealth] (1.5cm, 1cm) -- (b);
+\draw[-stealth] (4cm, 1cm) -- (c);
+\draw[-stealth] (6.5cm, 1cm) -- (d);
+\draw[-stealth] (0cm, -1cm) -- (a.south);
+\draw[-stealth] (2.5cm, -1cm) -- (b.south);
+\draw[-stealth] (5cm, -1cm) -- (c.south);
+\draw[-stealth] (7.5cm, -1cm) -- (d.south);
+\end{tikzpicture}

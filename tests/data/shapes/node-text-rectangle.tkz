@@ -1,0 +1,17 @@
+# text defines the size of the shape rectangle
+
+node a
+    pos = (0cm, 0cm)
+    shape = rectangle
+    text = Hello gy
+
+node b
+    pos = (3cm, 0cm)
+    shape = rectangle
+    text = Hello gy
+    rotation = 30
+
+node c
+    pos = (6cm, 0cm)
+    shape = rectangle
+    text = x

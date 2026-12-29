@@ -1,0 +1,46 @@
+# all arrows on edges that are neither horizontal nor vertical
+
+edge (0cm, 0cm) -> (1cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = to
+    arrowTail = to
+
+edge (1cm, 0cm) -> (2cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = to reversed
+    arrowTail = to reversed
+
+edge (2cm, 0cm) -> (3cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = stealth
+    arrowTail = stealth
+
+edge (3cm, 0cm) -> (4cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = stealth reversed
+    arrowTail = stealth reversed
+
+edge (4cm, 0cm) -> (5cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = latex
+    arrowTail = latex
+
+edge (5cm, 0cm) -> (6cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = latex reversed
+    arrowTail = latex reversed
+
+edge (6cm, 0cm) -> (7cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = |
+    arrowTail = |
+
+edge (7cm, 0cm) -> (8cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = stealth'
+    arrowTail = stealth'
+
+edge (8cm, 0cm) -> (9cm, 2cm)
+    lineWidth = 1pt
+    arrowHead = stealth' reversed
+    arrowTail = stealth' reversed

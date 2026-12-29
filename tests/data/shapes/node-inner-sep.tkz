@@ -1,0 +1,21 @@
+# the inner separation defines the size of nodes without text
+
+node a
+    pos = (0.0cm, 0cm)
+    shape = rectangle
+    innerSep = 8pt
+
+node b
+    pos = (2.5cm, 0cm)
+    shape = circle
+    innerSep = 8pt
+
+node c
+    pos = (5.0cm, 0cm)
+    shape = ellipse
+    innerSep = 8pt
+
+node d
+    pos = (7.5cm, 0cm)
+    shape = diamond
+    innerSep = 8pt

@@ -1,0 +1,29 @@
+# thick borders
+
+node a
+    pos = (0.0cm, 0cm)
+    shape = rectangle
+    lineWidth = 8pt
+    minimumWidth = 1.5cm
+    minimumHeight = 1cm
+
+node b
+    pos = (2.5cm, 0cm)
+    shape = circle
+    lineWidth = 8pt
+    minimumWidth = 1.5cm
+    minimumHeight = 1cm
+
+node c
+    pos = (5.0cm, 0cm)
+    shape = ellipse
+    lineWidth = 8pt
+    minimumWidth = 1.5cm
+    minimumHeight = 1cm
+
+node d
+    pos = (7.5cm, 0cm)
+    shape = diamond
+    lineWidth = 8pt
+    minimumWidth = 1.5cm
+    minimumHeight = 1cm

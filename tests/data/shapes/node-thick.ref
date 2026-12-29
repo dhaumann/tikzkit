@@ -1,0 +1,6 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=8pt, rectangle, minimum width=1.5cm, minimum height=1cm,draw] (a) at (0pt, 0pt) {};
+\node[line width=8pt, circle, minimum width=1.5cm, minimum height=1cm,draw] (b) at (2.5cm, 0cm) {};
+\node[line width=8pt, ellipse, minimum width=1.5cm, minimum height=1cm,draw] (c) at (5cm, 0cm) {};
+\node[line width=8pt, diamond, minimum width=1.5cm, minimum height=1cm,draw] (d) at (7.5cm, 0cm) {};
+\end{tikzpicture}

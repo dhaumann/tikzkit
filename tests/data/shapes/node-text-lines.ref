@@ -1,0 +1,4 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[rectangle,draw] (a) at (0pt, 0pt) {a long line\\short};
+\node[ellipse,draw] (b) at (3cm, 0cm) {one\\two\\three};
+\end{tikzpicture}

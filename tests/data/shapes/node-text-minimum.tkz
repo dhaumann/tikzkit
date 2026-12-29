@@ -1,0 +1,13 @@
+# text smaller and larger than the minimum size
+
+node a
+    shape = rectangle
+    text = abc
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+
+node b
+    pos = (3cm, 0cm)
+    shape = rectangle
+    text = longer than minimum
+    minimumWidth = 1cm
