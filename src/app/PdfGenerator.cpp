@@ -91,7 +91,7 @@ void PdfGenerator::generatePdf(const QString& texCode)
         "\\usepackage{amssymb}\n"
         "\\usepackage{amsfonts}\n"
         "\\usepackage{tikz}\n"
-        "\\usetikzlibrary{shapes}\n"
+        "\\usetikzlibrary{shapes,arrows}\n"
         "\\begin{document}\n"
 //         "\\begin{preview}\n"
         "\\small\n"
