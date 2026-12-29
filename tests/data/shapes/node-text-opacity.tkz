@@ -1,0 +1,150 @@
+# As in TikZ, the text uses the text opacity if set, and the fill opacity otherwise.
+# Thin lines in the text, e.g. in fractions, are drawn with the pen opacity by TeX,
+# but not in TikzKit. Therefore, formulas are only used where this does not matter.
+
+# fill opacity: the text is transparent, too
+node a
+    pos = (0cm, -0cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    fillOpacity = 0.4
+
+node b
+    pos = (2.5cm, -0cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    fillOpacity = 0.4
+
+# pen opacity: the text is solid
+node c
+    pos = (0cm, -1.5cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    penOpacity = 0.4
+
+node d
+    pos = (2.5cm, -1.5cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    penOpacity = 0.4
+
+# both: this includes thin lines in the text
+node e
+    pos = (0cm, -3cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+node f
+    pos = (2.5cm, -3cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+node g
+    pos = (5cm, -3cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+# invisible text
+node h
+    pos = (0cm, -4.5cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    fillOpacity = 0
+
+node i
+    pos = (2.5cm, -4.5cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    fillOpacity = 0
+
+# solid text on a transparent fill color
+node j
+    pos = (0cm, -6cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    fillOpacity = 0.4
+    textOpacity = 1
+
+node k
+    pos = (2.5cm, -6cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    fillOpacity = 0.4
+    textOpacity = 1
+
+node l
+    pos = (5cm, -6cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+    fillOpacity = 0.4
+    textOpacity = 1
+
+# text opacity only, this includes thin lines in the text
+node m
+    pos = (0cm, -7.5cm)
+    text = Text
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = blue
+    textOpacity = 0.4
+
+node n
+    pos = (2.5cm, -7.5cm)
+    text = \textcolor{green}{A} gj
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = transparent
+    textOpacity = 0.4
+
+node o
+    pos = (5cm, -7.5cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+    textOpacity = 0.4

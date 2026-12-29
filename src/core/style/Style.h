@@ -723,6 +723,7 @@ private:
     // properties specific to Node
     //
     Q_PROPERTY(tikz::TextAlignment textAlign READ textAlign WRITE setTextAlign RESET unsetTextAlign)
+    Q_PROPERTY(qreal textOpacity READ textOpacity WRITE setTextOpacity RESET unsetTextOpacity)
     Q_PROPERTY(tikz::Shape shape READ shape WRITE setShape RESET unsetShape)
     Q_PROPERTY(tikz::Value innerSep READ innerSep WRITE setInnerSep RESET unsetInnerSep)
     Q_PROPERTY(tikz::Value outerSep READ outerSep WRITE setOuterSep RESET unsetOuterSep)
@@ -754,6 +755,37 @@ private:
          * The default value is tikz::TextAlignment::AlignCenter.
          */
         Q_INVOKABLE void unsetTextAlign();
+
+    //
+    // text opacity
+    //
+    public:
+        /**
+         * Get the opacity of the node text in the interval [0.0; 1.0].
+         * If the text opacity is neither set in this style nor in one of its
+         * parent styles, the text uses the fillOpacity(), as in TikZ.
+         */
+        Q_INVOKABLE qreal textOpacity() const;
+
+        /**
+         * Check whether the text opacity property is set.
+         * @return true, if this style has an own text opacity property
+         */
+        Q_INVOKABLE bool textOpacitySet() const;
+
+    public Q_SLOTS:
+        /**
+         * Set the opacity of the node text to @p opacity.
+         * @param opacity the opacity in the interval [0.0; 1.0]
+         */
+        Q_INVOKABLE void setTextOpacity(qreal opacity);
+
+        /**
+         * Unsets the text opacity.
+         * Afterwards, textOpacity() returns the text opacity of the parent
+         * styles, or the fillOpacity().
+         */
+        Q_INVOKABLE void unsetTextOpacity();
 
     //
     // Node specific attributes

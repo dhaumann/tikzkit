@@ -156,6 +156,17 @@ void TikzDocumentTest::testPropertyBrowserUndoRedo()
     doc->redo();
     QCOMPARE(item("Line Width")->text(1), newWidth);
 
+    // the text opacity shows the fill opacity, unless it is set
+    QVERIFY(item("Text Opacity"));
+    node->style()->setFillOpacity(0.4);
+    QCOMPARE(item("Text Opacity")->text(1), item("Fill Opacity")->text(1));
+    QVERIFY(!isModified("Text Opacity"));
+    node->style()->setTextOpacity(1.0);
+    QVERIFY(item("Text Opacity")->text(1) != item("Fill Opacity")->text(1));
+    QVERIFY(isModified("Text Opacity"));
+    node->style()->unsetTextOpacity();
+    node->style()->unsetFillOpacity();
+
     // undo and redo delete and recreate the node
     while (doc->undoAvailable()) {
         doc->undo();

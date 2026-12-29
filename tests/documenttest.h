@@ -20,6 +20,7 @@ private Q_SLOTS:
     void testTikzCodeNodeNames();
     void testNodeNamesAfterLoad();
     void testRenameEntity();
+    void testTextOpacity();
 };
 
 #endif // DOCUMENT_TEST_H

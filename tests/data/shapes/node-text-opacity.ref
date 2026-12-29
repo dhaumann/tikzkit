@@ -1,0 +1,17 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=2pt, fill opacity=0.4, fill=blue, minimum width=2cm, minimum height=1cm,draw] (a) at (0pt, 0pt) {Text};
+\node[line width=2pt, fill opacity=0.4, fill=none, minimum width=2cm, minimum height=1cm,draw] (b) at (2.5cm, 0cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, draw opacity=0.4, fill=blue, minimum width=2cm, minimum height=1cm,draw] (c) at (0cm, -1.5cm) {Text};
+\node[line width=2pt, draw opacity=0.4, fill=none, minimum width=2cm, minimum height=1cm,draw] (d) at (2.5cm, -1.5cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, opacity=0.4, fill=blue, minimum width=2cm, minimum height=1cm,draw] (e) at (0cm, -3cm) {Text};
+\node[line width=2pt, opacity=0.4, fill=none, minimum width=2cm, minimum height=1cm,draw] (f) at (2.5cm, -3cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, opacity=0.4, fill=red, minimum width=2cm, minimum height=1cm,draw] (g) at (5cm, -3cm) {$\frac{a+b}{\sqrt{2}}$};
+\node[line width=2pt, fill opacity=0, fill=blue, minimum width=2cm, minimum height=1cm,draw] (h) at (0cm, -4.5cm) {Text};
+\node[line width=2pt, fill opacity=0, fill=none, minimum width=2cm, minimum height=1cm,draw] (i) at (2.5cm, -4.5cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, fill opacity=0.4, fill=blue, text opacity=1, minimum width=2cm, minimum height=1cm,draw] (j) at (0cm, -6cm) {Text};
+\node[line width=2pt, fill opacity=0.4, fill=none, text opacity=1, minimum width=2cm, minimum height=1cm,draw] (k) at (2.5cm, -6cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, fill opacity=0.4, fill=red, text opacity=1, minimum width=2cm, minimum height=1cm,draw] (l) at (5cm, -6cm) {$\frac{a+b}{\sqrt{2}}$};
+\node[line width=2pt, fill=blue, text opacity=0.4, minimum width=2cm, minimum height=1cm,draw] (m) at (0cm, -7.5cm) {Text};
+\node[line width=2pt, fill=none, text opacity=0.4, minimum width=2cm, minimum height=1cm,draw] (n) at (2.5cm, -7.5cm) {\textcolor{green}{A} gj};
+\node[line width=2pt, fill=red, text opacity=0.4, minimum width=2cm, minimum height=1cm,draw] (o) at (5cm, -7.5cm) {$\frac{a+b}{\sqrt{2}}$};
+\end{tikzpicture}

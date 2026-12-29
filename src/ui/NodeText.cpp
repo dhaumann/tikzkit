@@ -21,6 +21,8 @@
 #include "NodeText_p.h"
 #include "NodeItem.h"
 
+#include <tikz/core/Style.h>
+
 #include <QPainter>
 #include <QPixmap>
 #include <QStyleOptionGraphicsItem>
@@ -56,6 +58,7 @@ void NodeText::paint(QPainter *painter, const QStyleOptionGraphicsItem * option,
     painter->save();
     painter->scale(1.0, -1.0);
 //     painter->drawRect(textRect());
+    painter->setOpacity(d->node->style()->textOpacity());
     d->svgRenderer.render(painter, textRect());
 
     painter->restore();

@@ -1,0 +1,31 @@
+# the text opacity of the document has precedence over the fill opacity of a node
+
+document
+    fillOpacity = 0.4
+    textOpacity = 1
+
+node a
+    pos = (0cm, 0cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+
+node b
+    pos = (2.5cm, 0cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+    fillOpacity = 0.7
+
+node c
+    pos = (5cm, 0cm)
+    text = $\frac{a+b}{\sqrt{2}}$
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    fillColor = red
+    textOpacity = 0.3

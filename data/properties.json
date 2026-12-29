@@ -203,6 +203,16 @@
             "modified" : "textAlignSet",
             "reset" : "unsetTextAlign"
         },
+        "textOpacity" : {
+            "type" : "opacity",
+            "title" : "Text Opacity",
+            "description" : "Define the text opacity. By default, the text uses the fill opacity",
+            "modified" : "textOpacitySet",
+            "reset" : "unsetTextOpacity",
+            "minimum" : 0.0,
+            "maximum" : 1.0,
+            "singleStep" : 0.1
+        },
         "shape" : {
             "type" : "enum",
             "title" : "Node Shape",

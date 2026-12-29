@@ -54,6 +54,7 @@ static constexpr char s_shortenEnd[] = "shortenEnd";
 
 // Node properties
 static constexpr char s_align[] = "textAlign";
+static constexpr char s_textOpacity[] = "textOpacity";
 static constexpr char s_shape[] = "shape";
 static constexpr char s_innerSep[] = "innerSep";
 static constexpr char s_outerSep[] = "outerSep";
@@ -123,6 +124,7 @@ public:
 public:
     // Node styles
     TextAlignment textAlign = tikz::TextAlignment::AlignCenter;
+    qreal textOpacity = 1.0;
     Shape shape = tikz::Shape::ShapeRectangle;
     tikz::Value innerSep = s_defaultInnerSep;
     tikz::Value outerSep = 0.5_pt; // 0.5 \pgflinewidth
@@ -280,6 +282,10 @@ void Style::loadData(const QJsonObject & json)
         setTextAlign(toEnum<TextAlignment>(json["textAlign"].toString()));
     }
 
+    if (json.contains("textOpacity")) {
+        setTextOpacity(json["textOpacity"].toDouble());
+    }
+
     if (json.contains("shape")) {
         setShape(toEnum<Shape>(json["shape"].toString()));
     }
@@ -391,6 +397,10 @@ QJsonObject Style::saveData() const
 
     if (textAlignSet()) {
         json["textAlign"] = toString(textAlign());
+    }
+
+    if (textOpacitySet()) {
+        json["textOpacity"] = textOpacity();
     }
 
     if (shapeSet()) {
@@ -1272,6 +1282,41 @@ void Style::unsetTextAlign()
         ConfigTransaction transaction(this);
         removeProperty(s_align);
         d->textAlign = TextAlignment::AlignCenter;
+    }
+}
+
+qreal Style::textOpacity() const
+{
+    // same as TikZ: an inherited text opacity has precedence over the own fill opacity
+    for (const Style * style = this; style; style = style->parentStyle().entity<Style>()) {
+        if (style->textOpacitySet()) {
+            return style->d->textOpacity;
+        }
+    }
+
+    return fillOpacity();
+}
+
+bool Style::textOpacitySet() const
+{
+    return propertySet(s_textOpacity);
+}
+
+void Style::setTextOpacity(qreal opacity)
+{
+    if (!propertySet(s_textOpacity) || d->textOpacity != opacity) {
+        ConfigTransaction transaction(this);
+        addProperty(s_textOpacity);
+        d->textOpacity = opacity;
+    }
+}
+
+void Style::unsetTextOpacity()
+{
+    if (propertySet(s_textOpacity)) {
+        ConfigTransaction transaction(this);
+        removeProperty(s_textOpacity);
+        d->textOpacity = 1.0;
     }
 }
 

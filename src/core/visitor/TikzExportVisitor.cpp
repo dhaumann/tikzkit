@@ -471,6 +471,13 @@ QStringList TikzExportVisitor::nodeOptions(Style * style)
     }
 
     //
+    // export text opacity
+    //
+    if (style->textOpacitySet()) {
+        options << QString("text opacity=%1").arg(style->textOpacity());
+    }
+
+    //
     // export shape
     //
     if (style->shapeSet()) {

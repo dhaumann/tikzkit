@@ -3,6 +3,8 @@
 #include <QtTest/QSignalSpy>
 #include <QtTest/QTest>
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
 #include <QTemporaryDir>
 #include <QUndoStack>
 #include <QUrl>
@@ -13,11 +15,14 @@
 #include <tikz/core/MetaPos.h>
 #include <tikz/core/Path.h>
 #include <tikz/core/Style.h>
+#include <tikz/core/UndoSetProperty.h>
 
 QTEST_MAIN(DocumentTest)
 
 void DocumentTest::initTestCase()
 {
+    // ../data/properties.json is loaded relative to the current directory
+    QVERIFY(QDir::setCurrent(QFileInfo(QFINDTESTDATA("documenttest.cpp")).absolutePath()));
 }
 
 void DocumentTest::cleanupTestCase()
@@ -284,6 +289,48 @@ void DocumentTest::testRenameEntity()
 
     // the document has no name
     QVERIFY(!doc.renameEntity(doc.uid(), "document"));
+}
+
+void DocumentTest::testTextOpacity()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QUrl url = QUrl::fromLocalFile(dir.filePath("opacity.tikzkit"));
+
+    tikz::core::Document doc;
+    auto style = doc.createNode()->style();
+    QCOMPARE(style->textOpacity(), 1.0);
+
+    // by default, the text uses the fill opacity
+    style->setFillOpacity(0.4);
+    QCOMPARE(style->textOpacity(), 0.4);
+    QVERIFY(!style->textOpacitySet());
+    QVERIFY(!doc.tikzCode().contains("text opacity"));
+
+    // the text opacity of the document has precedence over the fill opacity of the node
+    doc.style()->setTextOpacity(0.2);
+    QCOMPARE(style->textOpacity(), 0.2);
+
+    // the own text opacity has precedence over everything else
+    doc.addUndoItem(new tikz::core::UndoSetProperty(style->uid(), "textOpacity", 0.7));
+    QCOMPARE(style->textOpacity(), 0.7);
+    QVERIFY(doc.tikzCode().contains("text opacity=0.7"));
+    doc.undo();
+    QCOMPARE(style->textOpacity(), 0.2);
+    QVERIFY(!style->textOpacitySet());
+    doc.redo();
+    QCOMPARE(style->textOpacity(), 0.7);
+
+    // load and save
+    QVERIFY(doc.saveAs(url));
+    tikz::core::Document loaded;
+    QVERIFY(loaded.load(url));
+    QCOMPARE(loaded.style()->textOpacity(), 0.2);
+    QCOMPARE(loaded.nodes().first().entity<tikz::core::Node>()->style()->textOpacity(), 0.7);
+
+    style->unsetTextOpacity();
+    doc.style()->unsetTextOpacity();
+    QCOMPARE(style->textOpacity(), 0.4);
 }
 
 // kate: indent-width 4; replace-tabs on;
