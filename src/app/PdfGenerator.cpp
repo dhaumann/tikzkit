@@ -59,20 +59,25 @@ QString PdfGenerator::pdfFile()
 
 void PdfGenerator::generatePdf(const QString& texCode)
 {
-    if (!d->process) {
-        d->process = new QProcess(this);
-
-        connect(d->process, SIGNAL(readyReadStandardError()),
-                this, SLOT(outputReady()));
-        connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
-                this, SLOT(processFinished(int, QProcess::ExitStatus)));
-        connect(d->process, SIGNAL(errorOccurred(QProcess::ProcessError)),
-                this, SLOT(processError(QProcess::ProcessError)));
-    } else {
-        if (d->process->state() == QProcess::Running) {
-            d->process->terminate();
+    // Always use a new process, since a running process does not stop immediately
+    if (d->process) {
+        d->process->disconnect(this);
+        if (d->process->state() == QProcess::NotRunning) {
+            d->process->deleteLater();
+        } else {
+            connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
+                    d->process, SLOT(deleteLater()));
+            d->process->kill();
         }
     }
+
+    d->process = new QProcess(this);
+    connect(d->process, SIGNAL(readyReadStandardError()),
+            this, SLOT(outputReady()));
+    connect(d->process, SIGNAL(finished(int, QProcess::ExitStatus)),
+            this, SLOT(processFinished(int, QProcess::ExitStatus)));
+    connect(d->process, SIGNAL(errorOccurred(QProcess::ProcessError)),
+            this, SLOT(processError(QProcess::ProcessError)));
 
     if (d->tempFile) {
         delete d->tempFile;
