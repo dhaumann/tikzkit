@@ -1,0 +1,248 @@
+# As in TikZ, filled parts of arrows use the fill opacity, and lines use the pen opacity.
+
+# transparent line, only the filled parts of the arrows are solid
+edge (0cm, 0cm) -> (2cm, 0cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to
+    penOpacity = 0.4
+
+edge (0cm, -0.7cm) -> (2cm, -0.7cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to reversed
+    penOpacity = 0.4
+
+edge (0cm, -1.4cm) -> (2cm, -1.4cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth
+    penOpacity = 0.4
+
+edge (0cm, -2.1cm) -> (2cm, -2.1cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth reversed
+    penOpacity = 0.4
+
+edge (0cm, -2.8cm) -> (2cm, -2.8cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex
+    penOpacity = 0.4
+
+edge (0cm, -3.5cm) -> (2cm, -3.5cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex reversed
+    penOpacity = 0.4
+
+edge (0cm, -4.2cm) -> (2cm, -4.2cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = |
+    penOpacity = 0.4
+
+edge (0cm, -4.9cm) -> (2cm, -4.9cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth'
+    penOpacity = 0.4
+
+edge (0cm, -5.6cm) -> (2cm, -5.6cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth' reversed
+    penOpacity = 0.4
+
+# transparent fill color, only the filled parts of the arrows are transparent
+edge (2.6cm, 0cm) -> (4.6cm, 0cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to
+    fillOpacity = 0.4
+
+edge (2.6cm, -0.7cm) -> (4.6cm, -0.7cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to reversed
+    fillOpacity = 0.4
+
+edge (2.6cm, -1.4cm) -> (4.6cm, -1.4cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth
+    fillOpacity = 0.4
+
+edge (2.6cm, -2.1cm) -> (4.6cm, -2.1cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth reversed
+    fillOpacity = 0.4
+
+edge (2.6cm, -2.8cm) -> (4.6cm, -2.8cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex
+    fillOpacity = 0.4
+
+edge (2.6cm, -3.5cm) -> (4.6cm, -3.5cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex reversed
+    fillOpacity = 0.4
+
+edge (2.6cm, -4.2cm) -> (4.6cm, -4.2cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = |
+    fillOpacity = 0.4
+
+edge (2.6cm, -4.9cm) -> (4.6cm, -4.9cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth'
+    fillOpacity = 0.4
+
+edge (2.6cm, -5.6cm) -> (4.6cm, -5.6cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth' reversed
+    fillOpacity = 0.4
+
+# both
+edge (5.2cm, 0cm) -> (7.2cm, 0cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -0.7cm) -> (7.2cm, -0.7cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = to reversed
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -1.4cm) -> (7.2cm, -1.4cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -2.1cm) -> (7.2cm, -2.1cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth reversed
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -2.8cm) -> (7.2cm, -2.8cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -3.5cm) -> (7.2cm, -3.5cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = latex reversed
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -4.2cm) -> (7.2cm, -4.2cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = |
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -4.9cm) -> (7.2cm, -4.9cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth'
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+edge (5.2cm, -5.6cm) -> (7.2cm, -5.6cm)
+    lineWidth = 3pt
+    penColor = blue
+    arrowHead = stealth' reversed
+    penOpacity = 0.4
+    fillOpacity = 0.4
+
+# double lines
+edge (7.8cm, 0cm) -> (9.8cm, 0cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = to
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -0.7cm) -> (9.8cm, -0.7cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = to reversed
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -1.4cm) -> (9.8cm, -1.4cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -2.1cm) -> (9.8cm, -2.1cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth reversed
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -2.8cm) -> (9.8cm, -2.8cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = latex
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -3.5cm) -> (9.8cm, -3.5cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = latex reversed
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -4.2cm) -> (9.8cm, -4.2cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = |
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -4.9cm) -> (9.8cm, -4.9cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth'
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt
+
+edge (7.8cm, -5.6cm) -> (9.8cm, -5.6cm)
+    lineWidth = 1pt
+    penColor = blue
+    arrowHead = stealth' reversed
+    penOpacity = 0.4
+    doubleLine = true
+    innerLineWidth = 1.5pt

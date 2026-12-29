@@ -68,6 +68,7 @@ void StealthArrow::draw(QPainter* painter) const
     // see: pgfcorearrows.code.tex
     QPainterPath p = path();
     painter->save();
+    painter->setOpacity(style()->fillOpacity()); // as in TikZ
     painter->fillPath(p, style()->penColor());
     painter->restore();
 }

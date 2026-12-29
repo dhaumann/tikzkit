@@ -69,6 +69,7 @@ void LatexArrow::draw(QPainter* painter) const
     QPainterPath p = path();
     painter->save();
 
+    painter->setOpacity(style()->fillOpacity()); // as in TikZ
     painter->fillPath(p, style()->penColor());
     painter->restore();
 }

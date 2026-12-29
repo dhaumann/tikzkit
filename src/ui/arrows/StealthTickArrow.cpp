@@ -78,9 +78,12 @@ void StealthTickArrow::draw(QPainter* painter) const
     pen.setWidthF(style()->penWidth().toPoint());
     pen.setColor(style()->penColor());
     pen.setJoinStyle(Qt::RoundJoin);
-    painter->setPen(pen);
-    painter->setBrush(style()->penColor());
-    painter->drawPath(p);
+
+    // as in TikZ, the filled area uses the fill opacity, and the line the pen opacity
+    painter->setOpacity(style()->fillOpacity());
+    painter->fillPath(p, style()->penColor());
+    painter->setOpacity(style()->penOpacity());
+    painter->strokePath(p, pen);
     painter->restore();
 }
 

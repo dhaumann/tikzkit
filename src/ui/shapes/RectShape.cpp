@@ -53,8 +53,21 @@ tikz::Shape RectShape::type() const
 
 QPainterPath RectShape::shape() const
 {
+    const QRectF rect = node()->shapeRect();
     QPainterPath path;
-    path.addRect(node()->shapeRect());
+
+    // Same start as in pgf, this matters for dashed lines: rectangles start at
+    // the bottom left, but at the top right if they are rotated. The y axis
+    // points upwards, therefore bottom() is the upper border.
+    if (qFuzzyIsNull(std::remainder(node()->style()->rotation(), 360.0))) {
+        path.addRect(rect);
+    } else {
+        path.moveTo(rect.right(), rect.bottom());
+        path.lineTo(rect.left(), rect.bottom());
+        path.lineTo(rect.left(), rect.top());
+        path.lineTo(rect.right(), rect.top());
+        path.closeSubpath();
+    }
     return path;
 }
 

@@ -1,0 +1,38 @@
+\begin{tikzpicture}[very thick, align=center]
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -to] (0pt, 0pt) -- (2cm, 0cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -to reversed] (0cm, -0.7cm) -- (2cm, -0.7cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -stealth] (0cm, -1.4cm) -- (2cm, -1.4cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -stealth reversed] (0cm, -2.1cm) -- (2cm, -2.1cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -latex] (0cm, -2.8cm) -- (2cm, -2.8cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -latex reversed] (0cm, -3.5cm) -- (2cm, -3.5cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -|] (0cm, -4.2cm) -- (2cm, -4.2cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -stealth'] (0cm, -4.9cm) -- (2cm, -4.9cm);
+\draw[line width=3pt, draw opacity=0.4, draw=blue, -stealth' reversed] (0cm, -5.6cm) -- (2cm, -5.6cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -to] (2.6cm, 0cm) -- (4.6cm, 0cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -to reversed] (2.6cm, -0.7cm) -- (4.6cm, -0.7cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -stealth] (2.6cm, -1.4cm) -- (4.6cm, -1.4cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -stealth reversed] (2.6cm, -2.1cm) -- (4.6cm, -2.1cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -latex] (2.6cm, -2.8cm) -- (4.6cm, -2.8cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -latex reversed] (2.6cm, -3.5cm) -- (4.6cm, -3.5cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -|] (2.6cm, -4.2cm) -- (4.6cm, -4.2cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -stealth'] (2.6cm, -4.9cm) -- (4.6cm, -4.9cm);
+\draw[line width=3pt, fill opacity=0.4, draw=blue, -stealth' reversed] (2.6cm, -5.6cm) -- (4.6cm, -5.6cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -to] (5.2cm, 0cm) -- (7.2cm, 0cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -to reversed] (5.2cm, -0.7cm) -- (7.2cm, -0.7cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -stealth] (5.2cm, -1.4cm) -- (7.2cm, -1.4cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -stealth reversed] (5.2cm, -2.1cm) -- (7.2cm, -2.1cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -latex] (5.2cm, -2.8cm) -- (7.2cm, -2.8cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -latex reversed] (5.2cm, -3.5cm) -- (7.2cm, -3.5cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -|] (5.2cm, -4.2cm) -- (7.2cm, -4.2cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -stealth'] (5.2cm, -4.9cm) -- (7.2cm, -4.9cm);
+\draw[line width=3pt, opacity=0.4, draw=blue, -stealth' reversed] (5.2cm, -5.6cm) -- (7.2cm, -5.6cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -to] (7.8cm, 0cm) -- (9.8cm, 0cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -to reversed] (7.8cm, -0.7cm) -- (9.8cm, -0.7cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -stealth] (7.8cm, -1.4cm) -- (9.8cm, -1.4cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -stealth reversed] (7.8cm, -2.1cm) -- (9.8cm, -2.1cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -latex] (7.8cm, -2.8cm) -- (9.8cm, -2.8cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -latex reversed] (7.8cm, -3.5cm) -- (9.8cm, -3.5cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -|] (7.8cm, -4.2cm) -- (9.8cm, -4.2cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -stealth'] (7.8cm, -4.9cm) -- (9.8cm, -4.9cm);
+\draw[line width=1pt, double, double distance=1.5pt, draw opacity=0.4, draw=blue, -stealth' reversed] (7.8cm, -5.6cm) -- (9.8cm, -5.6cm);
+\end{tikzpicture}
