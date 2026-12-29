@@ -48,4 +48,24 @@ target_link_libraries(TikzDocumentTest Qt6::Core Qt6::Test tikzkitcore tikzkitui
 target_include_directories(TikzDocumentTest PRIVATE ${CMAKE_SOURCE_DIR}/src/qtpropertybrowser/src)
 add_test(NAME TikzDocumentTest COMMAND TikzDocumentTest)
 
+# Shape test
+set(SHAPES_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/data/shapes)
+set(SHAPES_BUILD_DIR ${CMAKE_CURRENT_BINARY_DIR}/data/shapes)
+add_executable(ShapeTest ShapeTest.cpp ShapeParser.cpp)
+target_link_libraries(ShapeTest Qt6::Core Qt6::Widgets Qt6::Test tikzkitcore tikzkitui)
+target_compile_definitions(ShapeTest PRIVATE
+    SHAPES_SOURCE_DIR="${SHAPES_SOURCE_DIR}"
+    SHAPES_BUILD_DIR="${SHAPES_BUILD_DIR}"
+)
+add_test(NAME ShapeTest COMMAND ShapeTest)
+
+# accept the generated files of the last run of ShapeTest as new references
+add_custom_target(update_shapes
+    COMMAND ${CMAKE_COMMAND}
+        -DSOURCE_DIR=${SHAPES_SOURCE_DIR}
+        -DBUILD_DIR=${SHAPES_BUILD_DIR}
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/UpdateShapes.cmake
+    VERBATIM
+)
+
 # kate: indent-width 4; replace-tabs on;
