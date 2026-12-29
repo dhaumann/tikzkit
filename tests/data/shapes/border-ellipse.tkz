@@ -1,0 +1,146 @@
+# edges to the border of the shape ellipse, i.e. without anchor, from all directions
+
+node a
+    pos = (0cm, 0cm)
+    shape = ellipse
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    penColor = #8080ff
+
+edge (1.80cm, 0.00cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.66cm, 0.69cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.27cm, 1.27cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.69cm, 1.66cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.00cm, 1.80cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-0.69cm, 1.66cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.27cm, 1.27cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.66cm, 0.69cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.80cm, 0.00cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.66cm, -0.69cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.27cm, -1.27cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-0.69cm, -1.66cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.00cm, -1.80cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.69cm, -1.66cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.27cm, -1.27cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.66cm, -0.69cm) -> a
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+node b
+    pos = (4.5cm, 0cm)
+    shape = ellipse
+    minimumWidth = 2cm
+    minimumHeight = 1cm
+    lineWidth = 2pt
+    penColor = #8080ff
+    rotation = 25
+
+edge (6.30cm, 0.00cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (6.16cm, 0.69cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.77cm, 1.27cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.19cm, 1.66cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (4.50cm, 1.80cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (3.81cm, 1.66cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (3.23cm, 1.27cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (2.84cm, 0.69cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (2.70cm, 0.00cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (2.84cm, -0.69cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (3.23cm, -1.27cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (3.81cm, -1.66cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (4.50cm, -1.80cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.19cm, -1.66cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.77cm, -1.27cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (6.16cm, -0.69cm) -> b
+    lineWidth = 0.4pt
+    arrowHead = stealth

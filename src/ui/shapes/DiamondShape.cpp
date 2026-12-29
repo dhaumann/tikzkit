@@ -72,27 +72,41 @@ void DiamondShape::adjustShapeRect(const QRectF & textRect, QRectF & shapeRect) 
 
 QPainterPath DiamondShape::shape() const
 {
-    const QRectF rect = node()->shapeRect();
+    const QSizeF size = drawnSize();
+    const qreal rx = size.width();
+    const qreal ry = size.height();
+
     QPainterPath path;
-    path.moveTo(rect.left(), 0);
-    path.lineTo(0, rect.top());
-    path.lineTo(rect.right(), 0);
-    path.lineTo(0, rect.bottom());
+    path.moveTo(-rx, 0);
+    path.lineTo(0, ry);
+    path.lineTo(rx, 0);
+    path.lineTo(0, -ry);
     path.closeSubpath();
     return path;
 }
 
 QPainterPath DiamondShape::outline() const
 {
-    const QRectF rect = outlineRect();
-    const qreal w = rect.width() / 2.0;
-    const qreal h = rect.height() / 2.0;
+    const QSizeF size = drawnSize();
+    qreal rx = size.width();
+    qreal ry = size.height();
+
+    // Move the borders by half of the line width to the outside. The corners
+    // move further, since they are pointed.
+    if (rx > 0 && ry > 0) {
+        const qreal lw = node()->style()->penWidth().toPoint() / 2.0;
+        const qreal hypotenuse = std::hypot(rx, ry);
+        const qreal dx = lw * hypotenuse / ry;
+        const qreal dy = lw * hypotenuse / rx;
+        rx += dx;
+        ry += dy;
+    }
 
     QPainterPath path;
-    path.moveTo(-w, 0);
-    path.lineTo(0, h);
-    path.lineTo(w, 0);
-    path.lineTo(0, -h);
+    path.moveTo(-rx, 0);
+    path.lineTo(0, ry);
+    path.lineTo(rx, 0);
+    path.lineTo(0, -ry);
     path.closeSubpath();
     return path;
 }
@@ -120,9 +134,9 @@ QPointF DiamondShape::anchorPos(const QString & anchor) const
         return QPointF(0, 0);
     }
 
-    const QRectF rect = outlineRect();
-    const qreal rx = rect.width() / 2.0;
-    const qreal ry = rect.height() / 2.0;
+    const QSizeF size = anchorSize();
+    const qreal rx = size.width();
+    const qreal ry = size.height();
 
     if (anchor == QStringLiteral("center")) {
         return QPointF(0, 0);
@@ -155,9 +169,9 @@ QPointF DiamondShape::contactPoint(const QString & anchor, qreal rad) const
         return anchorPos(anchor);
     }
 
-    const QRectF rect = outlineRect();
-    const qreal rx = rect.width() / 2.0;
-    const qreal ry = rect.height() / 2.0;
+    const QSizeF size = anchorSize();
+    const qreal rx = size.width();
+    const qreal ry = size.height();
     const qreal len = qMax(rx, ry);
 
     // create line to intersect with
@@ -184,23 +198,18 @@ QPointF DiamondShape::contactPoint(const QString & anchor, qreal rad) const
     return intersectionPoint;
 }
 
-QRectF DiamondShape::outlineRect() const
+QSizeF DiamondShape::anchorSize() const
 {
-    const QRectF rect = node()->shapeRect();
-    const qreal rx = rect.width() / 2.0;
-    const qreal ry = rect.height() / 2.0;
-    Q_ASSERT(rx + ry > 0);
+    // see pgflibraryshapes.geometric.code.tex, \outernortheast
+    const qreal sep = node()->style()->outerSep().toPoint();
+    return node()->shapeRect().size() / 2.0 + QSizeF(sep, sep);
+}
 
-    // height of triangle
-    const qreal hypothenuse = std::sqrt(rx * rx + ry * ry);
-    const qreal height = rx * ry / hypothenuse;
-
-    // scale by new height
-    const qreal d = height + node()->style()->outerSep().toPoint();
-    const qreal dy = ry * d / height;
-    const qreal dx = rx * d / height;
-
-    return QRectF(-dx, -dy, 2 * dx, 2 * dy);
+QSizeF DiamondShape::drawnSize() const
+{
+    // see pgflibraryshapes.geometric.code.tex, \backgroundpath
+    const qreal sep = 1.414213 * node()->style()->outerSep().toPoint();
+    return anchorSize() - QSizeF(sep, sep);
 }
 
 }

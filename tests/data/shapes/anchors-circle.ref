@@ -1,0 +1,22 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=2pt, draw=blue!50, circle, minimum width=1.4cm,draw] (a) at (0pt, 0pt) {};
+\node[line width=2pt, draw=blue!50, circle, minimum width=1.4cm, rotate=25,draw] (b) at (4.5cm, 0cm) {};
+\draw[thin, -stealth] (0cm, 1.8cm) -- (a.north);
+\draw[thin, -stealth] (1.27cm, 1.27cm) -- (a.north east);
+\draw[thin, -stealth] (1.8cm, 0cm) -- (a.east);
+\draw[thin, -stealth] (1.27cm, -1.27cm) -- (a.south east);
+\draw[thin, -stealth] (0cm, -1.8cm) -- (a.south);
+\draw[thin, -stealth] (-1.27cm, -1.27cm) -- (a.south west);
+\draw[thin, -stealth] (-1.8cm, 0cm) -- (a.west);
+\draw[thin, -stealth] (-1.27cm, 1.27cm) -- (a.north west);
+\draw[thin, -stealth] (0.69cm, 1.66cm) -- (a.center);
+\draw[thin, -stealth] (3.74cm, 1.63cm) -- (b.north);
+\draw[thin, -stealth] (5.12cm, 1.69cm) -- (b.north east);
+\draw[thin, -stealth] (6.13cm, 0.76cm) -- (b.east);
+\draw[thin, -stealth] (6.19cm, -0.62cm) -- (b.south east);
+\draw[thin, -stealth] (5.26cm, -1.63cm) -- (b.south);
+\draw[thin, -stealth] (3.88cm, -1.69cm) -- (b.south west);
+\draw[thin, -stealth] (2.87cm, -0.76cm) -- (b.west);
+\draw[thin, -stealth] (2.81cm, 0.62cm) -- (b.north west);
+\draw[thin, -stealth] (4.42cm, 1.8cm) -- (b.center);
+\end{tikzpicture}

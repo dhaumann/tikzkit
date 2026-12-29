@@ -84,9 +84,16 @@ class DiamondShape : public AbstractShape
 
     private:
         /**
-         * Outline as QRectF.
+         * Returns the distance of the right and the top corner to the center.
+         * The anchors and the border for edges refer to this size.
          */
-        QRectF outlineRect() const;
+        QSizeF anchorSize() const;
+
+        /**
+         * Same as anchorSize(), but for the shape that is drawn. This is a bit
+         * smaller, even smaller than the minimum size of the node.
+         */
+        QSizeF drawnSize() const;
 
     private:
         DiamondShapePrivate * const d;

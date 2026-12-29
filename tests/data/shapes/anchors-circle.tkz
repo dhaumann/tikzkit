@@ -1,0 +1,88 @@
+# all anchors of the shape circle, without and with rotation
+
+node a
+    pos = (0cm, 0cm)
+    shape = circle
+    minimumWidth = 1.4cm
+    lineWidth = 2pt
+    penColor = #8080ff
+
+edge (0.00cm, 1.80cm) -> a.north
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.27cm, 1.27cm) -> a.north east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.80cm, 0.00cm) -> a.east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (1.27cm, -1.27cm) -> a.south east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.00cm, -1.80cm) -> a.south
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.27cm, -1.27cm) -> a.south west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.80cm, 0.00cm) -> a.west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (-1.27cm, 1.27cm) -> a.north west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (0.69cm, 1.66cm) -> a.center
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+node b
+    pos = (4.5cm, 0cm)
+    shape = circle
+    minimumWidth = 1.4cm
+    lineWidth = 2pt
+    penColor = #8080ff
+    rotation = 25
+
+edge (3.74cm, 1.63cm) -> b.north
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.12cm, 1.69cm) -> b.north east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (6.13cm, 0.76cm) -> b.east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (6.19cm, -0.62cm) -> b.south east
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (5.26cm, -1.63cm) -> b.south
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (3.88cm, -1.69cm) -> b.south west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (2.87cm, -0.76cm) -> b.west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (2.81cm, 0.62cm) -> b.north west
+    lineWidth = 0.4pt
+    arrowHead = stealth
+
+edge (4.42cm, 1.80cm) -> b.center
+    lineWidth = 0.4pt
+    arrowHead = stealth

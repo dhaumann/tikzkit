@@ -1,0 +1,36 @@
+\begin{tikzpicture}[very thick, align=center]
+\node[line width=2pt, draw=blue!50, rectangle, minimum width=2cm, minimum height=1cm,draw] (a) at (0pt, 0pt) {};
+\node[line width=2pt, draw=blue!50, rectangle, minimum width=2cm, minimum height=1cm, rotate=25,draw] (b) at (4.5cm, 0cm) {};
+\draw[thin, -stealth] (1.8cm, 0cm) -- (a);
+\draw[thin, -stealth] (1.66cm, 0.69cm) -- (a);
+\draw[thin, -stealth] (1.27cm, 1.27cm) -- (a);
+\draw[thin, -stealth] (0.69cm, 1.66cm) -- (a);
+\draw[thin, -stealth] (0cm, 1.8cm) -- (a);
+\draw[thin, -stealth] (-0.69cm, 1.66cm) -- (a);
+\draw[thin, -stealth] (-1.27cm, 1.27cm) -- (a);
+\draw[thin, -stealth] (-1.66cm, 0.69cm) -- (a);
+\draw[thin, -stealth] (-1.8cm, 0cm) -- (a);
+\draw[thin, -stealth] (-1.66cm, -0.69cm) -- (a);
+\draw[thin, -stealth] (-1.27cm, -1.27cm) -- (a);
+\draw[thin, -stealth] (-0.69cm, -1.66cm) -- (a);
+\draw[thin, -stealth] (0cm, -1.8cm) -- (a);
+\draw[thin, -stealth] (0.69cm, -1.66cm) -- (a);
+\draw[thin, -stealth] (1.27cm, -1.27cm) -- (a);
+\draw[thin, -stealth] (1.66cm, -0.69cm) -- (a);
+\draw[thin, -stealth] (6.3cm, 0cm) -- (b);
+\draw[thin, -stealth] (6.16cm, 0.69cm) -- (b);
+\draw[thin, -stealth] (5.77cm, 1.27cm) -- (b);
+\draw[thin, -stealth] (5.19cm, 1.66cm) -- (b);
+\draw[thin, -stealth] (4.5cm, 1.8cm) -- (b);
+\draw[thin, -stealth] (3.81cm, 1.66cm) -- (b);
+\draw[thin, -stealth] (3.23cm, 1.27cm) -- (b);
+\draw[thin, -stealth] (2.84cm, 0.69cm) -- (b);
+\draw[thin, -stealth] (2.7cm, 0cm) -- (b);
+\draw[thin, -stealth] (2.84cm, -0.69cm) -- (b);
+\draw[thin, -stealth] (3.23cm, -1.27cm) -- (b);
+\draw[thin, -stealth] (3.81cm, -1.66cm) -- (b);
+\draw[thin, -stealth] (4.5cm, -1.8cm) -- (b);
+\draw[thin, -stealth] (5.19cm, -1.66cm) -- (b);
+\draw[thin, -stealth] (5.77cm, -1.27cm) -- (b);
+\draw[thin, -stealth] (6.16cm, -0.69cm) -- (b);
+\end{tikzpicture}
