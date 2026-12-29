@@ -54,25 +54,13 @@ QString StealthArrow::name() const
 qreal StealthArrow::leftExtend() const
 {
     // see: pgfcorearrows.code.tex
-    tikz::Value dima(0.28);
-    tikz::Value dimb = style()->penWidth();
-    if (style()->innerLineWidth() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth();
-    }
-    dima += 0.3 * dimb;
-    return -3.0 * dima.toPoint();
+    return -3 * tipUnit();
 }
 
 qreal StealthArrow::rightExtend() const
 {
     // see: pgfcorearrows.code.tex
-    qreal dima = 0.28;
-    qreal dimb = style()->penWidth().toPoint();
-    if (style()->innerLineWidth().toPoint() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth().toPoint();
-    }
-    dima += 0.3 * dimb;
-    return 5.0 * dima;
+    return 5 * tipUnit();
 }
 
 void StealthArrow::draw(QPainter* painter) const
@@ -87,12 +75,7 @@ void StealthArrow::draw(QPainter* painter) const
 QPainterPath StealthArrow::path() const
 {
     // see: pgfcorearrows.code.tex
-    qreal dima = 0.28;
-    qreal dimb = style()->penWidth().toPoint();
-    if (style()->innerLineWidth().toPoint() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth().toPoint();
-    }
-    dima += 0.3 * dimb;
+    const qreal dima = tipUnit();
 
     QPainterPath path;
     path.moveTo(dima * QPointF( 5,  0));

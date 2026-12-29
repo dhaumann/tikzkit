@@ -98,6 +98,13 @@ class AbstractArrow
          */
         virtual QPainterPath contour(qreal width) const;
 
+    protected:
+        /**
+         * Returns the unit in pt, in which pgf defines the arrows 'stealth' and
+         * 'latex'. It depends on the line width, and is smaller for double lines.
+         */
+        qreal tipUnit() const;
+
     private:
         AbstractArrowPrivate * const d;
 };

@@ -54,25 +54,13 @@ QString LatexArrow::name() const
 qreal LatexArrow::leftExtend() const
 {
     // see: pgfcorearrows.code.tex
-    tikz::Value dima(0.28);
-    tikz::Value dimb = style()->penWidth();
-    if (style()->innerLineWidth() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth();
-    }
-    dima += 0.3 * dimb;
-    return -1 * dima.toPoint();
+    return -1 * tipUnit();
 }
 
 qreal LatexArrow::rightExtend() const
 {
     // see: pgfcorearrows.code.tex
-    tikz::Value dima(0.28);
-    tikz::Value dimb = style()->penWidth();
-        if (style()->innerLineWidth() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth();
-    }
-    dima += 0.3 * dimb;
-    return 9 * dima.toPoint();
+    return 9 * tipUnit();
 }
 
 void LatexArrow::draw(QPainter* painter) const
@@ -88,12 +76,7 @@ void LatexArrow::draw(QPainter* painter) const
 QPainterPath LatexArrow::path() const
 {
     // see: pgfcorearrows.code.tex
-    qreal dima = tikz::Value(0.28).toPoint();
-    qreal dimb = style()->penWidth().toPoint();
-    if (style()->innerLineWidth() > 0.0) {
-        dimb = 0.6 * dimb - 0.4 * style()->innerLineWidth().toPoint();
-    }
-    dima += 0.3 * dimb;
+    const qreal dima = tipUnit();
 
     QPainterPath path;
     path.moveTo(dima * QPointF(9,  0));

@@ -93,6 +93,16 @@ QPainterPath AbstractArrow::contour(qreal width) const
     return stroker.createStroke(arrowPath);
 }
 
+qreal AbstractArrow::tipUnit() const
+{
+    // see: pgfcorearrows.code.tex
+    qreal width = style()->penWidth().toPoint();
+    if (style()->doubleLine()) {
+        width = 0.6 * width - 0.4 * style()->innerLineWidth().toPoint();
+    }
+    return 0.28 + 0.3 * width;
+}
+
 #include "ToArrow.h"
 #include "StealthArrow.h"
 #include "LatexArrow.h"

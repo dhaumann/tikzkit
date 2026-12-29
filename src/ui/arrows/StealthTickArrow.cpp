@@ -79,7 +79,7 @@ void StealthTickArrow::draw(QPainter* painter) const
     pen.setColor(style()->penColor());
     pen.setJoinStyle(Qt::RoundJoin);
     painter->setPen(pen);
-    painter->setBrush(Qt::black); // TODO
+    painter->setBrush(style()->penColor());
     painter->drawPath(p);
     painter->restore();
 }
