@@ -27,7 +27,8 @@
  * following files to tests/data/shapes/ in the build folder:
  * - <name>.ref: generated TikZ code
  * - <name>.png: drawn by TikzKit
- * - <name>.tex.png: drawn by pdflatex, created from <name>.ref
+ * - <name>.tex.png: drawn by pdflatex, created from <name>.ref. This is slow, and
+ *   can be turned off with: cmake -DSHAPE_TEST_PDFLATEX=OFF
  *
  * The TeX tools run in the subfolder tex/, which is cleared at each start.
  *

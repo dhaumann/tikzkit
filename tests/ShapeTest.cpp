@@ -292,7 +292,9 @@ void ShapeTest::testShapes()
     }
     QVERIFY(renderScene(doc.get(), build + ".png"));
 
-    if (hasProgram("pdflatex") && hasProgram("pdftocairo")) {
+    if (!SHAPES_PDFLATEX) {
+        // disabled by the CMake option SHAPE_TEST_PDFLATEX
+    } else if (hasProgram("pdflatex") && hasProgram("pdftocairo")) {
         QVERIFY(renderTex(tikzCode, name, build + ".tex.png"));
     } else {
         qInfo() << "pdflatex or pdftocairo not found, not creating" << name + ".tex.png";

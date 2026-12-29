@@ -9,6 +9,20 @@ endif()
 file(GLOB SHAPES ${SOURCE_DIR}/*.tkz)
 foreach(SHAPE ${SHAPES})
     get_filename_component(NAME ${SHAPE} NAME_WLE)
+
+    # Without pdflatex, there is no new TeX image. The old one is still correct,
+    # unless the TikZ code changed.
+    set(TEX_UP_TO_DATE FALSE)
+    if(EXISTS ${SOURCE_DIR}/${NAME}.tex.png)
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E compare_files ${SOURCE_DIR}/${NAME}.ref ${BUILD_DIR}/${NAME}.ref
+            RESULT_VARIABLE RESULT OUTPUT_QUIET ERROR_QUIET
+        )
+        if(RESULT EQUAL 0)
+            set(TEX_UP_TO_DATE TRUE)
+        endif()
+    endif()
+
     foreach(SUFFIX .ref .png .tex.png)
         set(FILE ${BUILD_DIR}/${NAME}${SUFFIX})
         if(EXISTS ${FILE})
@@ -16,6 +30,11 @@ foreach(SHAPE ${SHAPES})
                 execute_process(COMMAND ${OPTIPNG} -quiet -o5 ${FILE})
             endif()
             file(COPY ${FILE} DESTINATION ${SOURCE_DIR})
+        elseif(SUFFIX STREQUAL ".tex.png")
+            if(NOT TEX_UP_TO_DATE)
+                message(WARNING "${NAME}.tex.png is missing or outdated. Run cmake with "
+                                "-DSHAPE_TEST_PDFLATEX=ON, ShapeTest, and update_shapes again.")
+            endif()
         else()
             message(WARNING "${FILE} is missing. Did you run ShapeTest?")
         endif()
